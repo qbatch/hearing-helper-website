@@ -1,6 +1,6 @@
 # Hearing Companion website
 
-The marketing and legal website for the Hearing Companion app. It is a static [Astro](https://astro.build) site: plain HTML and CSS, with no client-side JavaScript, cookies, analytics or requests to other servers.
+The marketing and legal website for the Hearing Companion app. It is a static [Astro](https://astro.build) site, published with GitHub Pages. It has no cookies, analytics or requests to other servers. The only script runs the light and dark buttons.
 
 ## Run it
 
@@ -17,7 +17,7 @@ You need Node.js 22.23.4 or later. Run every command from this folder.
 
 | To change | Edit |
 | --- | --- |
-| Company, contact, date, App Store, domain and host details | `src/config/site.ts` |
+| Company name, effective date and App Store link | `src/config/site.ts` |
 | FAQs (those marked `onLanding` also appear on the home page) | `src/data/faqs.ts` |
 | Privacy policy | `src/content/legal/privacy.md` |
 | Terms of use | `src/content/legal/terms.md` |
@@ -26,9 +26,13 @@ You need Node.js 22.23.4 or later. Run every command from this folder.
 | Home page sections | `src/components/home/` |
 | Colors, type sizes and spacing | `src/styles/tokens.css` |
 
-A value in `[SQUARE BRACKETS]` is a placeholder. The site highlights it until you replace it. In the legal text and FAQs, `{{supportEmail}}` and similar tokens are filled in from `src/config/site.ts`. A misspelled token stops the build.
+In the legal text and FAQs, `{{company}}` and similar names are filled in from `src/config/site.ts` and `src/data/statements.ts`. A misspelled name stops the build.
 
-While the App Store link is a placeholder, the site says "Coming soon to the App Store". Add the full `https://` link to turn every label into a download link.
+While `appStoreUrl` is `null`, the site says "Coming soon to the App Store". Set it to the full `https://` link to turn every label into a download link.
+
+For a link to another page, use `sitePath('/faqs/')` in a component. In the legal text and FAQs, write `/faqs/`; the build adapts it if the host serves the site from a folder.
+
+When you change the privacy policy or the terms, change `effectiveDate` too.
 
 ## Add the app icon
 
@@ -36,11 +40,13 @@ The site uses a text wordmark, because the app has no finished icon yet. When it
 
 ## Deploy it
 
-1. Fill in `src/config/site.ts`. The domain is used in page addresses, the sitemap and `robots.txt`.
-2. Have a qualified lawyer review both legal pages.
-3. Run `npm run build`.
-4. Upload `dist/` to any static host, or connect the repository with the build command `npm run build` and the output folder `dist`.
-5. Set the host to serve `404.html` for missing pages, and leave its analytics off. The privacy policy says there are none.
+`.github/workflows/deploy.yml` checks, builds and publishes the site each time you push to `main`. You can also start it by hand in the Actions tab.
+
+Before the first run, open the repository on GitHub, go to **Settings > Pages**, and set **Source** to **GitHub Actions**. For a private repository, GitHub Pages needs a paid GitHub plan.
+
+The site is then at `https://qbatch.github.io/hearing-helper-website/`. GitHub adds the repository name to every address without its own domain.
+
+To serve the site from the root of your own domain, enter the domain in **Settings > Pages** and run the workflow again. It reads the address from there, so the code does not change. Search engines read `robots.txt` only at the top of a domain, so it has an effect only once you do this.
 
 ## Packages
 

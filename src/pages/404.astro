@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../lib/paths';
 ---
 
 <BaseLayout
@@ -11,8 +12,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1>Could you repeat that?</h1>
     <p class="lead">We could not find this page. The address may have a typing error, or the page may have moved.</p>
     <ul>
-      <li><a class="action-link" href="/">Go to the home page</a></li>
-      <li><a class="action-link" href="/faqs/">Read the FAQs</a></li>
+      <li><a class="action-link" href={sitePath('/')}>Go to the home page</a></li>
+      <li><a class="action-link" href={sitePath('/faqs/')}>Read the FAQs</a></li>
     </ul>
   </div>
 </BaseLayout>

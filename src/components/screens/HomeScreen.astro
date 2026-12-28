@@ -2,6 +2,7 @@
 /** `HomeView.swift`: three actions, each with one sentence. */
 import Icon, { type IconName } from '../icons/Icon.astro';
 import StatusBar from '../device/StatusBar.astro';
+import TabBar from '../device/TabBar.astro';
 
 const actions: { title: string; icon: IconName; text: string; isPrimary?: boolean }[] = [
   { title: 'Start Listening', icon: 'captions', text: 'See nearby speech as text.', isPrimary: true },
@@ -34,6 +35,7 @@ const actions: { title: string; icon: IconName; text: string; isPrimary?: boolea
     ))
   }
 </div>
+<TabBar current="Home" />
 
 <style>
   .title {
@@ -44,6 +46,8 @@ const actions: { title: string; icon: IconName; text: string; isPrimary?: boolea
 
   .actions {
     display: grid;
+    flex: 1;
+    align-content: start;
     gap: calc(32 * var(--pt));
     padding: calc(16 * var(--pt));
   }

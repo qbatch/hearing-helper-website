@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../lib/paths';
 import { shortFaqs } from '../../data/faqs';
 import FaqItem from '../FaqItem.astro';
 import Icon from '../icons/Icon.astro';
@@ -8,7 +9,7 @@ import Icon from '../icons/Icon.astro';
   <div class="wrap grid">
     <div class="intro">
       <h2 id="faq-title">Common questions</h2>
-      <a class="action-link" href="/faqs/">See all questions <Icon name="arrow-right" size="1.25em" /></a>
+      <a class="action-link" href={sitePath('/faqs/')}>See all questions <Icon name="arrow-right" size="1.25em" /></a>
     </div>
     <div class="list">{shortFaqs.map((faq) => <FaqItem faq={faq} />)}</div>
   </div>

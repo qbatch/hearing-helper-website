@@ -4,7 +4,7 @@
  * because browsers open a closed `details` when a link leads into it.
  */
 import type { Faq } from '../data/faqs';
-import { fillTokens } from '../lib/tokens';
+import { finishHtml } from '../lib/tokens';
 import Icon from './icons/Icon.astro';
 
 interface Props {
@@ -22,7 +22,7 @@ const { faq, linkable = false } = Astro.props;
     <Icon name="down" size="1.5rem" />
   </summary>
   <div class="answer" id={linkable ? faq.id : undefined}>
-    {faq.answer.map((paragraph) => <p set:html={fillTokens(paragraph)} />)}
+    {faq.answer.map((paragraph) => <p set:html={finishHtml(paragraph)} />)}
     {
       linkable && (
         <a class="permalink" href={`#${faq.id}`}>

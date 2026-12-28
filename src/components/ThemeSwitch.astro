@@ -1,0 +1,119 @@
+---
+/** Light and dark buttons. Until a visitor uses them, the site follows the device. */
+import Icon from './icons/Icon.astro';
+
+const themes = [
+  { id: 'light', label: 'Light', icon: 'sun' },
+  { id: 'dark', label: 'Dark', icon: 'moon' },
+] as const;
+---
+
+<div class="themes" role="group" aria-label="Color theme">
+  {
+    themes.map(({ id, label, icon }) => (
+      <button type="button" data-theme-choice={id} aria-pressed="false">
+        <Icon name={icon} size="1.375rem" />
+        <span class="label">{label}</span>
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]');
+  const barColors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
+
+  function update() {
+    const theme = root.dataset.theme ?? (system.matches ? 'dark' : 'light');
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
+    }
+    const color = getComputedStyle(document.body).backgroundColor;
+    for (const meta of barColors) meta.content = color;
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      root.dataset.theme = button.dataset.themeChoice;
+      try {
+        localStorage.setItem('hearing-companion-theme', root.dataset.theme!);
+      } catch {
+        // The browser does not allow storage. The choice still works on this page.
+      }
+      update();
+    });
+  }
+
+  system.addEventListener('change', update);
+  update();
+</script>
+
+<style>
+  .themes {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: var(--tap);
+    min-height: var(--tap);
+    padding: 0 var(--space-2);
+    border: 0;
+    border-radius: calc(var(--radius) - 3px);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--surface-tint);
+  }
+
+  button[aria-pressed='true'] {
+    background: var(--button);
+    color: var(--on-button);
+  }
+
+  /* A small screen has room for the icons only. The words stay for screen readers. */
+  @media (max-width: 67.99rem) {
+    .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (min-width: 68rem) {
+    button {
+      padding-inline: var(--space-3);
+    }
+  }
+
+  @media (forced-colors: active) {
+    button[aria-pressed='true'] {
+      outline: 2px solid;
+      outline-offset: -4px;
+    }
+  }
+
+  @media (scripting: none) {
+    .themes {
+      display: none;
+    }
+  }
+</style>

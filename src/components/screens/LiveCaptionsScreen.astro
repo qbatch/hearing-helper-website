@@ -13,8 +13,6 @@ interface Props {
   /** Shows the bar that appears after scrolling back. */
   isReviewing?: boolean;
   animate?: boolean;
-  /** Leaves out the bars at the top and bottom, for a picture of the middle. */
-  part?: 'all' | 'lower';
   isWide?: boolean;
 }
 
@@ -24,7 +22,6 @@ const {
   microphone = 'iPhone Microphone',
   isReviewing = false,
   animate = false,
-  part = 'all',
   isWide = false,
 } = Astro.props;
 
@@ -32,38 +29,34 @@ let step = 0;
 const lines = captions.map((caption) => caption.split('|').map((text) => ({ text, step: step++ })));
 ---
 
+<StatusBar />
 {
-  part === 'all' && (
-    <Fragment>
-      <StatusBar />
-      {isWide ? (
-        <TabBar current="Listen" isWide />
-      ) : (
-        <div class="app-nav">
-          <span />
-          <span>Listen</span>
-          <span />
-        </div>
-      )}
-      <div class:list={['head', { wide: isWide }]}>
-        <span class="app-label status">
-          <span class="mic">
-            <Icon name="mic" size="1.25em" />
-          </span>
-          Listening
-        </span>
-        <span class="app-label input">
-          <Icon name="mic" size="1.2em" />
-          {microphone}
-        </span>
-        <span class="app-small-button">
-          <Icon name="phrase" size="1.3em" />
-          Show a Phrase
-        </span>
-      </div>
-    </Fragment>
+  isWide ? (
+    <TabBar current="Listen" isWide />
+  ) : (
+    <div class="app-nav">
+      <span />
+      <span>Listen</span>
+      <span />
+    </div>
   )
 }
+<div class:list={['head', { wide: isWide }]}>
+  <span class="app-label status">
+    <span class="mic">
+      <Icon name="mic" size="1.25em" />
+    </span>
+    Listening
+  </span>
+  <span class="app-label input">
+    <Icon name="mic" size="1.2em" />
+    {microphone}
+  </span>
+  <span class="app-small-button">
+    <Icon name="phrase" size="1.3em" />
+    Show a Phrase
+  </span>
+</div>
 
 <div
   class:list={['captions', { reviewing: isReviewing, animate, wide: isWide }]}
@@ -101,7 +94,7 @@ const lines = captions.map((caption) => caption.split('|').map((text) => ({ text
     <span class="app-button is-primary"><Icon name="stop" size="1.2em" />Stop</span>
   </div>
 </div>
-{part === 'all' && !isWide && <TabBar current="Listen" />}
+{!isWide && <TabBar current="Listen" />}
 
 <style>
   .head {

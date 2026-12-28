@@ -1,12 +1,12 @@
 ---
 import { copyrightYear, site } from '../config/site';
-import OwnerDetail from './OwnerDetail.astro';
+import { sitePath } from '../lib/paths';
 
 const pages = [
-  { href: '/', label: 'Home' },
-  { href: '/faqs/', label: 'FAQs' },
-  { href: '/privacy/', label: 'Privacy Policy' },
-  { href: '/terms/', label: 'Terms of Use' },
+  { href: sitePath('/'), label: 'Home' },
+  { href: sitePath('/faqs/'), label: 'FAQs' },
+  { href: sitePath('/privacy/'), label: 'Privacy Policy' },
+  { href: sitePath('/terms/'), label: 'Terms of Use' },
 ];
 ---
 
@@ -28,8 +28,10 @@ const pages = [
       </ul>
     </nav>
     <div class="contact">
-      <p>Support: <OwnerDetail name="supportEmail" /></p>
-      <p>© {copyrightYear} <OwnerDetail name="legalEntity" /></p>
+      <p>
+        Need help? Open a support ticket in the app. <a href={sitePath('/faqs/#contact-support')}>How support works</a>
+      </p>
+      <p>© {copyrightYear} {site.company}</p>
     </div>
   </div>
 </footer>
@@ -66,12 +68,6 @@ const pages = [
     gap: var(--space-2);
   }
 
-  .contact :global(a) {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap);
-  }
-
   @media (min-width: 60rem) {
     .inner {
       grid-template-columns: 1.6fr 1fr 1.3fr;
@@ -80,7 +76,6 @@ const pages = [
     ul {
       grid-template-columns: 1fr;
     }
-
   }
 
   @media print {

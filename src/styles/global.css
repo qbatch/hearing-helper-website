@@ -136,27 +136,9 @@ a:hover {
   font-weight: 600;
 }
 
-/* A value that the owner still has to fill in. See src/config/site.ts */
-.placeholder {
-  padding: 0.05em 0.3em;
-  border: 1px dashed var(--honey-line);
-  border-radius: 4px;
-  background: var(--honey-soft);
-  color: var(--ink);
-  font-weight: 600;
-  overflow-wrap: anywhere;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-@media (forced-colors: active) {
-  .placeholder {
-    border-style: solid;
-  }
-}
-
 @media print {
-  :root {
+  :root,
+  :root[data-theme] {
     --bg: #fff;
     --surface: #fff;
     --surface-tint: #fff;

@@ -1,8 +1,8 @@
 ---
 /** Both legal pages: the short version, a table of contents and the full text from Markdown. */
 import { getEntry, render } from 'astro:content';
-import OwnerDetail from '../components/OwnerDetail.astro';
-import { fillTokens } from '../lib/tokens';
+import { site } from '../config/site';
+import { finishHtml } from '../lib/tokens';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -16,26 +16,22 @@ const entry = await getEntry('legal', id);
 if (!entry?.rendered) throw new Error(`src/content/legal/${id}.md is missing or empty.`);
 
 const { title, subtitle, description, summary, summaryNote } = entry.data;
-const html = fillTokens(entry.rendered.html);
+const html = finishHtml(entry.rendered.html);
 const headings = (await render(entry)).headings.filter(({ depth }) => depth === 2);
 ---
 
-<BaseLayout
-  title={metaTitle}
-  description={description}
-  sourceComment="DRAFT for review by a qualified lawyer. This text is not legal advice and has not been approved for publication."
->
+<BaseLayout title={metaTitle} description={description}>
   <div class="wrap page">
     <header class="intro">
       <h1>{title}</h1>
       {subtitle && <p class="subtitle">{subtitle}</p>}
-      <p class="date">Effective date: <OwnerDetail name="effectiveDate" /></p>
+      <p class="date">Effective date: {site.effectiveDate}</p>
     </header>
 
     <section class="summary" aria-labelledby="short-version">
       <h2 id="short-version">The short version</h2>
       <ul>
-        {summary.map((point) => <li set:html={fillTokens(point)} />)}
+        {summary.map((point) => <li set:html={finishHtml(point)} />)}
       </ul>
       <p>{summaryNote}</p>
     </section>

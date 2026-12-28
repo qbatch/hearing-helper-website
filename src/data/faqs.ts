@@ -2,7 +2,7 @@
  * Every question and answer on the site. The FAQs page shows all of them, and the landing page
  * shows those with `onLanding`.
  *
- * Answers are HTML, one string for each paragraph. `{{supportEmail}}` and other names in double
+ * Answers are HTML, one string for each paragraph. `{{captionLimits}}` and other names in double
  * braces come from `src/config/site.ts` and `src/data/statements.ts`. An `id` is a public link:
  * do not change it after the site is published.
  */
@@ -225,8 +225,8 @@ export const faqGroups: FaqGroup[] = [
         id: 'contact-support',
         question: 'How do I contact support?',
         answer: [
-          'Write to us at {{supportEmail}}. Tell us which iPhone or iPad you have, which version of iOS or iPadOS it uses, and what happened.',
-          'Please do not send conversations, journal entries or health information. We cannot see anything in your app, so describe the problem in your own words.',
+          'Open a support ticket in the app. Our replies arrive in the app too. This is the only way to contact support: we have no support email address or phone number.',
+          'Tell us which iPhone or iPad you have, which version of iOS or iPadOS it uses, and what happened. We receive only what you put in a ticket, and we cannot see your conversations or your journal. Please leave those, and any health information, out of it.',
         ],
       },
     ],

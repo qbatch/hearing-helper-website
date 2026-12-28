@@ -34,11 +34,10 @@ const captions = ['Our train is on platform two.', 'There’s time for coffee.']
           <LiveCaptionsScreen captions={captions} size={46} microphone="iPad Microphone" isWide />
         </Device>
       </div>
-      {/* A small screen has no room for an iPad, so it shows the dark theme on an iPhone. */}
+      {/* A small screen has no room for an iPad, so it shows both themes on an iPhone. */}
       <div class="iphone dark">
         <Device
           theme="dark"
-          height={640}
           label="The Listen screen on an iPhone in the dark theme, with white captions on black: “Our train is on platform two.” “There’s time for coffee.”"
         >
           <LiveCaptionsScreen captions={captions} />
@@ -47,7 +46,6 @@ const captions = ['Our train is on platform two.', 'There’s time for coffee.']
       <div class="iphone">
         <Device
           theme="light"
-          height={640}
           label="The same captions on an iPhone in the light theme, in black on white."
         >
           <LiveCaptionsScreen captions={captions} />
@@ -79,38 +77,40 @@ const captions = ['Our train is on platform two.', 'There’s time for coffee.']
 
   .devices {
     display: grid;
-    gap: var(--space-6);
-    justify-items: center;
+    grid-template-columns: repeat(2, minmax(0, 12.5rem));
+    gap: var(--space-4);
+    justify-content: center;
     margin-top: var(--space-7);
-  }
-
-  .iphone {
-    width: min(100%, 20rem);
   }
 
   .ipad {
     display: none;
   }
 
+  /*
+   * Both devices are at the same scale: a phone is 71.5 mm wide, and this iPad 195.4 mm.
+   * The phone covers only the frame of the iPad, not its screen.
+   */
   @media (min-width: 40rem) {
     .devices {
+      --ipad: 75.5%;
       position: relative;
       display: block;
-      max-width: 64rem;
+      max-width: 60rem;
       margin-inline: auto;
-      padding-bottom: var(--space-7);
     }
 
     .ipad {
       display: block;
-      width: 88%;
+      width: var(--ipad);
+      padding-block: 7% 3%;
     }
 
     .iphone {
       position: absolute;
       right: 0;
       bottom: 0;
-      width: 29.5%;
+      width: calc(var(--ipad) * 71.5 / 195.4);
     }
 
     .dark {

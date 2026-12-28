@@ -1,27 +1,27 @@
 /*
  * The look of the real app, for the recreated screens. Sizes are in points of the device,
- * through --pt, so a screen keeps its proportions at every width. Values follow the SwiftUI code
+ * through --pt from Device.astro, so a screen keeps its proportions at every width. Values follow the SwiftUI code
  * and the standard iOS styles that it uses.
  */
 
 .app {
-  --pt: calc(100cqw / var(--app-width));
-  --app-bg: #ffffff;
-  --app-grouped: #f2f2f7;
-  --app-cell: #ffffff;
-  --app-text: #000000;
-  --app-line: #c6c6c8;
-  --app-fill: #e9e9ec;
-  --app-bar: #f9f9fb;
-  --app-accent: #0b5cad;
-  --app-button: #0b5cad;
-  --app-destructive: #b3141c;
-  --app-off: #e3e3e6;
+  --app-bg: light-dark(#ffffff, #000000);
+  --app-grouped: light-dark(#f2f2f7, #000000);
+  --app-cell: light-dark(#ffffff, #1c1c1e);
+  --app-text: light-dark(#000000, #ffffff);
+  --app-line: light-dark(#c6c6c8, #48484a);
+  --app-fill: light-dark(#e9e9ec, #2a2a2e);
+  --app-bar: light-dark(#f9f9fb, #161618);
+  --app-accent: light-dark(#0b5cad, #4c95f0);
+  --app-button: light-dark(#0b5cad, #2474ce);
+  --app-destructive: light-dark(#b3141c, #ff8580);
+  --app-off: light-dark(#e3e3e6, #39393d);
 
   position: relative;
   display: flex;
   flex-direction: column;
-  height: calc(var(--app-height) * var(--pt));
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background: var(--app-bg);
   color: var(--app-text);
@@ -31,34 +31,13 @@
   text-align: left;
 }
 
-@media (prefers-color-scheme: dark) {
-  .app:not([data-theme='light']) {
-    --app-bg: #000000;
-    --app-grouped: #000000;
-    --app-cell: #1c1c1e;
-    --app-text: #ffffff;
-    --app-line: #48484a;
-    --app-fill: #2a2a2e;
-    --app-bar: #161618;
-    --app-accent: #4c95f0;
-    --app-button: #2474ce;
-    --app-destructive: #ff8580;
-    --app-off: #39393d;
-  }
+
+.app[data-theme='light'] {
+  color-scheme: light;
 }
 
 .app[data-theme='dark'] {
-  --app-bg: #000000;
-  --app-grouped: #000000;
-  --app-cell: #1c1c1e;
-  --app-text: #ffffff;
-  --app-line: #48484a;
-  --app-fill: #2a2a2e;
-  --app-bar: #161618;
-  --app-accent: #4c95f0;
-  --app-button: #2474ce;
-  --app-destructive: #ff8580;
-  --app-off: #39393d;
+  color-scheme: dark;
 }
 
 .app p {
@@ -78,9 +57,15 @@
   flex: none;
   align-items: center;
   justify-content: space-between;
-  height: calc(54 * var(--pt));
-  padding: calc(10 * var(--pt)) calc(32 * var(--pt)) 0;
+  height: calc(62 * var(--pt));
+  padding: calc(8 * var(--pt)) calc(38 * var(--pt)) 0 calc(50 * var(--pt));
   font-weight: 600;
+}
+
+.is-ipad .app-status {
+  height: calc(32 * var(--pt));
+  padding: calc(6 * var(--pt)) calc(24 * var(--pt)) 0;
+  font-size: calc(15 * var(--pt));
 }
 
 .app-battery {
@@ -120,7 +105,7 @@
   display: grid;
   flex: none;
   grid-template-columns: repeat(3, 1fr);
-  margin: calc(4 * var(--pt)) auto calc(22 * var(--pt));
+  margin: calc(4 * var(--pt)) auto calc(25 * var(--pt));
   padding: calc(4 * var(--pt));
   border-radius: calc(32 * var(--pt));
   background: var(--app-fill);
@@ -149,6 +134,13 @@
 .is-wide .app-tab {
   padding-block: calc(8 * var(--pt));
   font-size: calc(15 * var(--pt));
+}
+
+/* What does not fit is cut off, as on a real screen that scrolls. */
+.app-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* Buttons */
@@ -198,6 +190,10 @@
   gap: calc(12 * var(--pt));
   padding: calc(14 * var(--pt)) calc(16 * var(--pt));
   background: var(--app-bar);
+}
+
+.is-ipad .app-controls {
+  padding-bottom: calc(28 * var(--pt));
 }
 
 /* Lists */

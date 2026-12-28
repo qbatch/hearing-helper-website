@@ -1,4 +1,6 @@
 ---
+# Written without a lawyer. Have a qualified lawyer review this text.
+# {{company}} and other names in double braces come from src/config/site.ts.
 title: Privacy Policy
 description: How Hearing Companion handles your information. Audio is never recorded, captions are made on your device, and the app has no account, ads or analytics.
 summary:
@@ -7,17 +9,15 @@ summary:
   - "<strong>There is no account,</strong> and the app has no ads, analytics or tracking. We do not sell personal data."
   - "<strong>You decide what to share.</strong> When you share or export something, the copy is outside the app and outside our control."
   - "<strong>You can delete everything</strong> in the app at any time."
-  - "<strong>The app sends us nothing about you.</strong> We receive personal information if you write to us, and our website host may keep basic technical logs."
+  - "<strong>We receive only what you send in a support ticket.</strong> If you never open one, the app sends us nothing. GitHub, which hosts this website, logs visitors’ IP addresses."
 summaryNote: This summary is here to help. The full policy below is the one that applies.
 ---
 
-<!-- DRAFT for review by a qualified lawyer. Owner details come from src/config/site.ts. -->
-
 ## 1. Who we are
 
-Hearing Companion is an app for iPhone and iPad from {{legalEntity}} (“we”, “us”). This policy covers the app and this website.
+Hearing Companion is an app for iPhone and iPad from {{company}} (“we”, “us”). This policy covers the app and this website.
 
-If you have a question about privacy, write to {{privacyEmail}}, or by post to {{legalEntity}}, {{postalAddress}}.
+If you have a question about privacy, open a support ticket in the app. We reply in the app.
 
 ## 2. The microphone and audio
 
@@ -44,9 +44,9 @@ What you write may say something about your health. For example, a journal entry
 
 ## 5. What we receive from the app
 
-The app does not send us any of the content described above. We cannot see it, and we cannot restore it for you.
+The app does not send us any of the content described above. We cannot see it, and we cannot restore it for you. The one thing you can send us from the app is a support ticket, described in section 11.
 
-The app has no account, no sign-in, no analytics, no advertising, no tracking and no sync between devices. It contains no software from other companies that collects data. We do not sell personal data, and we do not share it for advertising.
+The app has no account, no sign-in, no analytics, no advertising, no tracking and no sync between devices. It contains no advertising or analytics software from other companies. We do not sell personal data, and we do not share it for advertising.
 
 ## 6. What Apple handles
 
@@ -59,7 +59,7 @@ Some things around the app are run by Apple, under Apple’s own terms and [priv
 
 ## 7. When you share or export
 
-Copies leave the app only when you copy, share or export something. The app shows you what will be shared first, or describes it.
+Copies of what you saved leave the app only when you copy, share or export something. The app shows you what will be shared first, or describes it.
 
 - **You choose where a copy goes,** such as an email, a message or a printer. The service you choose has its own privacy rules.
 - **Copied text** goes to your device’s clipboard, which other apps may be able to read.
@@ -83,29 +83,33 @@ What you save stays on your device until you delete it. You can:
 
 Deletion in the app cannot be undone. It does not affect device backups, or copies you have already shared or exported. Deleting removes information from the app, but it is not a special secure erase: technical traces may remain in the app’s storage on your device for some time.
 
+It also does not delete support tickets that we have already received. Section 11 explains how to ask for that.
+
 ## 10. Security
 
 The app uses iOS file protection for your saved conversations, journal entries and appointment drafts. This keeps the files encrypted while your device is locked. It depends on your device having a passcode, so we recommend that you set one.
 
 No app or device is completely secure. Anyone who can unlock your device can open the app and read what you saved.
 
-## 11. If you contact us
+## 11. Support tickets
 
-If you write to us, we receive your email address, your name if you give it, and whatever you put in the message or attach to it. We use this to answer you, to solve the problem and to improve the app. Our email provider processes the message for us.
+You contact us by opening a support ticket in the app. When you send a ticket, we receive what you put in it, and the technical information needed to show our replies in your app. We use this to answer you, to solve the problem and to improve the app. Companies that run the ticket system for us may process it on our behalf.
 
-Please do not send us conversations, journal entries or health information. We do not need them to help you.
+Please do not put conversations, journal entries or health information in a ticket. We do not need them to help you.
 
-We keep messages for as long as we need them to help you and to meet our legal duties. Then we delete them. You can ask us to delete your messages sooner by writing to {{privacyEmail}}.
+We keep tickets for as long as we need them to help you and to meet our legal duties. Then we delete them. To ask us to delete your tickets sooner, tell us in a ticket. Please do this before you delete the app, because our replies arrive there.
 
 ## 12. This website
 
 This website does not use cookies, analytics, trackers or advertising. It does not load fonts, videos or other content from other companies.
 
-The site is hosted by {{host}}. Like most website hosts, it may process basic technical logs, such as IP addresses, the time of a visit and the page that was asked for, to deliver the site and keep it secure. {{hostLogsReminder}}
+If you choose the light or dark theme, your browser remembers the choice on your device. It is not sent to us. You can remove it by clearing the website data in your browser.
+
+The site is hosted on GitHub Pages. GitHub logs and stores the IP addresses of visitors for security purposes. The [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) explains how GitHub handles this information.
 
 ## 13. Children
 
-The app is designed for adults. We do not knowingly collect personal information from children. If you believe that a child has sent us personal information, write to {{privacyEmail}} and we will delete it.
+The app is designed for adults. We do not knowingly collect personal information from children. If you believe that a child has sent us personal information, tell us in a support ticket and we will delete it.
 
 ## 14. Your privacy rights
 
@@ -113,9 +117,9 @@ Depending on where you live, you may have rights over personal information that 
 
 **Information in the app.** We do not hold it, so we cannot look it up, change it or delete it for you. You can do these things yourself: read, export and delete it in the app.
 
-**Information you sent us.** To use your rights for messages you sent us, write to {{privacyEmail}}. We may need to check that the request comes from you. We will not treat you differently because you made a request.
+**Information you sent us.** To use your rights for support tickets you sent us, open a new ticket in the app. We may need to check that the request comes from you. We will not treat you differently because you made a request.
 
-**European Economic Area, United Kingdom and Switzerland.** For messages you send us, we rely on our legitimate interest in answering you and supporting the app, or on a legal duty where one applies. You can complain to your local data protection authority.
+**European Economic Area, United Kingdom and Switzerland.** For support tickets, we rely on our legitimate interest in answering you and supporting the app, or on a legal duty where one applies. You can complain to your local data protection authority.
 
 **United States.** We do not sell personal information, and we do not share it for targeted advertising. Some states give you the rights described above. If we refuse a request, you can reply and ask us to look at it again.
 
@@ -123,7 +127,7 @@ Depending on where you live, you may have rights over personal information that 
 
 What you save in the app stays on your device, wherever you are, unless you share it or back it up.
 
-If you write to us, or visit this website, information may be processed in a country other than yours, including where we, our email provider or our website host work. Where the law asks for safeguards for this, we use them.
+If you send us a support ticket, or visit this website, information may be processed in a country other than yours, including where we, the companies that work for us or GitHub operate. Where the law asks for safeguards for this, we use them.
 
 ## 16. Changes to this policy
 
@@ -131,8 +135,4 @@ If we change this policy, we will put the new version on this page with a new ef
 
 ## 17. Contact
 
-Questions, requests or concerns about privacy: {{privacyEmail}}
-
-Help with the app: {{supportEmail}}
-
-By post: {{legalEntity}}, {{postalAddress}}
+For questions, requests or concerns about privacy, and for help with the app, open a support ticket in the app. {{company}} will reply there.

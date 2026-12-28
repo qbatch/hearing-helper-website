@@ -1,4 +1,7 @@
-/* Design tokens. Components use these and never a color, size or space of their own. */
+/*
+ * Design tokens. Components use these and never a color, size or space of their own.
+ * `light-dark()` follows `color-scheme`: the device, unless a visitor chose a theme.
+ */
 
 :root {
   color-scheme: light dark;
@@ -8,32 +11,35 @@
   --blue-deep: #084a8c;
 
   /* Neutrals, with a slight cool tint */
-  --bg: #f6f8fb;
-  --surface: #ffffff;
-  --surface-tint: #e8eff7;
-  --ink: #131e2b;
-  --ink-soft: #384657;
-  --line: #ccd6e1;
-  --line-strong: #6b7b8d;
+  --bg: light-dark(#f6f8fb, #0e151f);
+  --surface: light-dark(#ffffff, #172230);
+  --surface-tint: light-dark(#e8eff7, #1c2a3b);
+  --ink: light-dark(#131e2b, #eef3f8);
+  --ink-soft: light-dark(#384657, #c0ccd9);
+  --line: light-dark(#ccd6e1, #2f3f52);
+  --line-strong: light-dark(#6b7b8d, #8497ab);
 
   /* Roles */
-  --link: var(--blue-deep);
-  --accent: var(--blue);
-  --button: var(--blue);
-  --button-hover: var(--blue-deep);
+  --link: light-dark(var(--blue-deep), #4c95f0);
+  --accent: light-dark(var(--blue), #4c95f0);
+  --button: light-dark(var(--blue), #2474ce);
+  --button-hover: light-dark(var(--blue-deep), #1c6bc4);
   --on-button: #ffffff;
-  --focus: var(--blue);
+  --focus: light-dark(var(--blue), #8fc0ff);
 
   /* The one supporting accent: a highlighter pen */
-  --honey: #ffe29a;
-  --honey-soft: #fff4d6;
-  --honey-line: #b98411;
+  --honey: light-dark(#ffe29a, #5a4408);
+  --honey-soft: light-dark(#fff4d6, #221f18);
+  --honey-line: light-dark(#b98411, #d9a93a);
+
+  /* The line under the newest caption, on the deep blue band */
+  --honey-under: light-dark(#ffe29a, #d9a93a);
 
   /* The deep blue band */
-  --band: var(--blue-deep);
+  --band: light-dark(var(--blue-deep), #0a2c50);
   --band-ink: #ffffff;
-  --band-ink-soft: #d5e5f6;
-  --band-line: #4f82b7;
+  --band-ink-soft: light-dark(#d5e5f6, #c6d9ee);
+  --band-line: light-dark(#4f82b7, #3d6a99);
 
   /* Type */
   --font: var(--font-atkinson), system-ui, sans-serif;
@@ -66,30 +72,14 @@
   --radius: 0.75rem;
   --radius-lg: 1.25rem;
   --tap: 2.75rem;
+  /* Every phone on the site has this width. Its height follows. */
+  --phone: 20rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e151f;
-    --surface: #172230;
-    --surface-tint: #1c2a3b;
-    --ink: #eef3f8;
-    --ink-soft: #c0ccd9;
-    --line: #2f3f52;
-    --line-strong: #8497ab;
+:root[data-theme='light'] {
+  color-scheme: light;
+}
 
-    --link: #4c95f0;
-    --accent: #4c95f0;
-    --button: #2474ce;
-    --button-hover: #1c6bc4;
-    --focus: #8fc0ff;
-
-    --honey: #5a4408;
-    --honey-soft: #221f18;
-    --honey-line: #d9a93a;
-
-    --band: #0a2c50;
-    --band-ink-soft: #c6d9ee;
-    --band-line: #3d6a99;
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }

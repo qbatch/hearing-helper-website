@@ -1,4 +1,6 @@
 ---
+# Written without a lawyer. Have a qualified lawyer review this text.
+# {{company}} and other names in double braces come from src/config/site.ts.
 title: Terms of Use
 subtitle: User Agreement
 description: The terms for using Hearing Companion. What the app is and is not, the limits of captions, your content, responsible use, and the terms that Apple requires.
@@ -12,11 +14,9 @@ summary:
 summaryNote: This summary is here to help. The full terms below are the ones that apply.
 ---
 
-<!-- DRAFT for review by a qualified lawyer. Owner details come from src/config/site.ts. -->
-
 ## 1. Accepting these terms
 
-These terms are an agreement between you and {{legalEntity}} (“we”, “us”). They cover the Hearing Companion app and this website. By installing or using the app, you accept them. If you do not agree, please do not use the app.
+These terms are an agreement between you and {{company}} (“we”, “us”). They cover the Hearing Companion app and this website. By installing or using the app, you accept them. If you do not agree, please do not use the app.
 
 Our [Privacy Policy](/privacy/) explains how information is handled.
 
@@ -136,20 +136,20 @@ Some rights cannot be excluded or limited by an agreement. Nothing in these term
 
 You get the app through Apple’s App Store, so these terms also apply:
 
-- **The agreement is with us.** These terms are between you and {{legalEntity}} only, and not with Apple. We, not Apple, are solely responsible for the app and its content.
+- **The agreement is with us.** These terms are between you and {{company}} only, and not with Apple. We, not Apple, are solely responsible for the app and its content.
 - **Scope of license.** Your license is limited to a non-transferable license to use the app on Apple-branded products that you own or control, as the Usage Rules in the Apple Media Services Terms and Conditions permit. Other accounts associated with the purchaser may access and use the app through Family Sharing or volume purchasing.
 - **Maintenance and support.** We are solely responsible for any maintenance and support of the app, as described in these terms or as the law requires. Apple has no obligation whatsoever to provide any maintenance or support for the app.
 - **Warranty.** We are solely responsible for any product warranties, express or implied by law, that are not effectively disclaimed. If the app does not conform to an applicable warranty, you may notify Apple, and Apple will refund the purchase price of the app to you, if you paid one. To the maximum extent that the law allows, Apple has no other warranty obligation whatsoever for the app. Any other claims, losses, liabilities, damages, costs or expenses from a failure to conform to a warranty are our sole responsibility.
 - **Product claims.** We, not Apple, are responsible for addressing any claims by you or a third party about the app, or about your possession or use of it. This includes product liability claims, claims that the app does not conform to a legal or regulatory requirement, and claims under consumer protection, privacy or similar laws.
 - **Intellectual property claims.** If a third party claims that the app, or your possession and use of it, infringes their intellectual property rights, we, not Apple, are solely responsible for the investigation, defense, settlement and discharge of that claim.
 - **Legal compliance.** You represent and warrant that you are not located in a country that is subject to a U.S. Government embargo, or that the U.S. Government has designated as a “terrorist supporting” country. You also represent and warrant that you are not listed on any U.S. Government list of prohibited or restricted parties.
-- **Developer contact.** Send questions, complaints or claims about the app to {{legalEntity}}, {{postalAddress}}. Email: {{supportEmail}}. Telephone: {{supportPhone}}.
+- **Developer contact.** Send questions, complaints or claims about the app to {{company}}, by opening a support ticket in the app.
 - **Third-party terms.** You must comply with applicable third-party terms of agreement when you use the app.
 - **Apple may enforce these terms.** Apple and Apple’s subsidiaries are third-party beneficiaries of these terms. When you accept these terms, Apple has the right, and is deemed to have accepted the right, to enforce them against you as a third-party beneficiary.
 
-## 20. Governing law
+## 20. The law that applies
 
-The laws of {{governingLaw}} apply to these terms, without regard to rules on conflicts of law. If you are a consumer, you also keep the protection of mandatory laws in the place where you live.
+These terms do not choose the law of one country or state. The usual legal rules decide which law applies. If you are a consumer, you keep the protection of the mandatory laws in the place where you live.
 
 ## 21. Changes to these terms
 
@@ -161,8 +161,4 @@ If a court finds that a part of these terms is not valid, the rest still applies
 
 ## 23. Contact
 
-{{legalEntity}}, {{postalAddress}}
-
-Support: {{supportEmail}}
-
-Telephone: {{supportPhone}}
+To contact {{company}}, open a support ticket in the app. We reply in the app.

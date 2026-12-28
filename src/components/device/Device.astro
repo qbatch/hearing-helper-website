@@ -1,91 +1,94 @@
 ---
 /**
- * A simple device around a recreated app screen. To assistive technology it is one picture,
- * described by `label`, or nothing if the text next to it already says the same.
+ * A simple device around a recreated app screen, in the proportions of the real one. To assistive
+ * technology it is one picture, described by `label`, or nothing if the text next to it already
+ * says the same.
  */
 import '../../styles/app-screen.css';
 
 interface Props {
-  kind?: 'iphone' | 'ipad';
+  kind?: keyof typeof devices;
   /** What a person would need to know if they cannot see the picture. */
   label?: string;
-  /** The app's own setting. `auto` follows the visitor's system, as the app does. */
+  /** The app's own setting. `auto` follows the theme of the page. */
   theme?: 'auto' | 'light' | 'dark';
-  /** The visible height in points. */
-  height?: number;
-  /** Shows only one end of the device. */
-  crop?: 'none' | 'top' | 'bottom';
   grouped?: boolean;
 }
 
-const { kind = 'iphone', label, theme = 'auto', height, crop = 'none', grouped = false } = Astro.props;
-// An iPhone 17 in portrait and an iPad mini in landscape
-const width = kind === 'iphone' ? 393 : 1133;
-const fullHeight = kind === 'iphone' ? 852 : 744;
+/** All sizes are in points. The frame is the part of the body around the screen. */
+const devices = {
+  // iPhone 17 in portrait: 71.5 by 149.6 mm, with a screen of 402 by 874 points
+  iphone: { width: 402, height: 874, frame: 15, corner: 62 },
+  // iPad mini in landscape: 195.4 by 134.8 mm, with a screen of 1133 by 744 points
+  ipad: { width: 1133, height: 744, frame: 60, corner: 22 },
+};
+
+const { kind = 'iphone', label, theme = 'auto', grouped = false } = Astro.props;
+const { width, height, frame, corner } = devices[kind];
 const accessibility = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
 ---
 
-<div class:list={['device', kind, `crop-${crop}`]} {...accessibility}>
-  <div class="glass">
-    <div
-      class:list={['app', { 'app-grouped': grouped }]}
-      data-theme={theme}
-      style={`--app-width:${width};--app-height:${height ?? fullHeight}`}
-    >
+<div class="device" {...accessibility}>
+  <div
+    class="body"
+    style={`--width:${width + 2 * frame};--height:${height + 2 * frame};--frame:${frame};--corner:${corner}`}
+  >
+    <div class:list={['app', { 'app-grouped': grouped, 'is-ipad': kind === 'ipad' }]} data-theme={theme}>
       <slot />
+      {kind === 'iphone' && <span class="island" />}
+      <span class="home-indicator"></span>
     </div>
   </div>
 </div>
 
 <style>
   .device {
-    --edge: 0.625rem;
-    --corner: 3.25rem;
     width: 100%;
-    padding: var(--edge);
-    border-radius: var(--corner);
+    container-type: inline-size;
+  }
+
+  .body {
+    /* One point of the device */
+    --pt: calc(100cqw / var(--width));
+
+    height: calc(var(--height) * var(--pt));
+    padding: calc(var(--frame) * var(--pt));
+    border-radius: calc((var(--corner) + var(--frame)) * var(--pt));
     background: #1b232d;
     box-shadow:
       inset 0 0 0 1px #46525f,
       0 1.5rem 3rem -1.5rem rgb(10 30 55 / 0.35);
   }
 
-  .ipad {
-    --edge: 0.875rem;
-    --corner: 2rem;
+  .app {
+    border-radius: calc(var(--corner) * var(--pt));
   }
 
-  .glass {
-    overflow: hidden;
-    border-radius: calc(var(--corner) - var(--edge));
-    container-type: inline-size;
+  .island,
+  .home-indicator {
+    position: absolute;
+    left: 50%;
+    border-radius: calc(20 * var(--pt));
+    transform: translateX(-50%);
   }
 
-  .crop-bottom {
-    box-shadow: inset 0 0 0 1px #46525f;
-    padding-bottom: 0;
-    border-bottom-right-radius: 0;
-    border-bottom-left-radius: 0;
+  .island {
+    top: calc(14 * var(--pt));
+    width: calc(125 * var(--pt));
+    height: calc(37 * var(--pt));
+    /* A little lighter on a black screen, so that it can still be seen */
+    background: light-dark(#000000, #1a1a1d);
   }
 
-  .crop-bottom .glass {
-    border-bottom-right-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-
-  .crop-top {
-    padding-top: 0;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }
-
-  .crop-top .glass {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
+  .home-indicator {
+    bottom: calc(7 * var(--pt));
+    width: calc(140 * var(--pt));
+    height: calc(5 * var(--pt));
+    background: var(--app-text);
   }
 
   @media (forced-colors: active) {
-    .device {
+    .body {
       border: 2px solid;
     }
   }

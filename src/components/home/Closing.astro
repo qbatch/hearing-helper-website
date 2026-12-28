@@ -17,8 +17,6 @@ import HomeScreen from '../screens/HomeScreen.astro';
     </div>
     <div class="picture">
       <Device
-        crop="bottom"
-        height={600}
         label="The Home screen on an iPhone, with three buttons: Start Listening, Log Experience and Prepare Appointment."
       >
         <HomeScreen />
@@ -35,7 +33,7 @@ import HomeScreen from '../screens/HomeScreen.astro';
   .grid {
     display: grid;
     gap: var(--space-7);
-    padding-top: var(--section);
+    padding-block: var(--section);
   }
 
   .words {
@@ -56,19 +54,18 @@ import HomeScreen from '../screens/HomeScreen.astro';
   }
 
   .picture {
-    width: min(100%, 24rem);
+    width: min(100%, var(--phone));
     margin-inline: auto;
   }
 
   @media (min-width: 60rem) {
     .grid {
-      grid-template-columns: minmax(0, 1fr) min(24rem, 42%);
+      grid-template-columns: minmax(0, 1fr) min(var(--phone), 42%);
       gap: var(--space-9);
     }
 
     .words {
       align-content: center;
-      padding-bottom: var(--section);
     }
   }
 </style>

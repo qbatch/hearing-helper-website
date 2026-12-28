@@ -3,6 +3,7 @@
 import { journalEntry } from '../../data/samples';
 import Icon from '../icons/Icon.astro';
 import StatusBar from '../device/StatusBar.astro';
+import TabBar from '../device/TabBar.astro';
 ---
 
 <StatusBar />
@@ -11,18 +12,21 @@ import StatusBar from '../device/StatusBar.astro';
   <span>Journal Entry</span>
   <span></span>
 </div>
-<div class="app-section">
-  {
-    journalEntry.map(({ label, value }) => (
-      <div class="app-row">
-        <strong>{label}</strong>
-        <span>{value}</span>
-      </div>
-    ))
-  }
+<div class="app-scroll">
+  <div class="app-section">
+    {
+      journalEntry.map(({ label, value }) => (
+        <div class="app-row">
+          <strong>{label}</strong>
+          <span>{value}</span>
+        </div>
+      ))
+    }
+  </div>
+  <div class="app-section">
+    <div class="app-row is-action"><span class="app-label"><Icon name="pencil" size="1.3em" />Edit</span></div>
+    <div class="app-row is-action"><span class="app-label"><Icon name="share" size="1.3em" />Share Entry</span></div>
+    <div class="app-row is-destructive"><span class="app-label"><Icon name="trash" size="1.3em" />Delete</span></div>
+  </div>
 </div>
-<div class="app-section">
-  <div class="app-row is-action"><span class="app-label"><Icon name="pencil" size="1.3em" />Edit</span></div>
-  <div class="app-row is-action"><span class="app-label"><Icon name="share" size="1.3em" />Share Entry</span></div>
-  <div class="app-row is-destructive"><span class="app-label"><Icon name="trash" size="1.3em" />Delete</span></div>
-</div>
+<TabBar current="Journal" />

@@ -1,0 +1,117 @@
+---
+/** `AppointmentFormView.swift`: a new draft, scrolled down a little. */
+import Icon from '../icons/Icon.astro';
+import StatusBar from '../device/StatusBar.astro';
+
+const options = ['Ratings', 'Notes', 'Device and program'];
+const dates = [
+  { label: 'From', value: 'Nov 9, 2026' },
+  { label: 'To', value: 'Dec 8, 2026' },
+];
+---
+
+<StatusBar />
+<div class="app-nav">
+  <span class="app-nav-button">Cancel</span>
+  <span>New Draft</span>
+  <span class="app-nav-button">Save</span>
+</div>
+<div class="app-scroll">
+  <p class="heading">Dates to cover</p>
+  <div class="app-section">
+    {
+      dates.map(({ label, value }) => (
+        <div class="app-row option">
+          <span>{label}</span>
+          <span class="date">{value}</span>
+        </div>
+      ))
+    }
+  </div>
+  <p class="footer">Entries from both of these days are included.</p>
+
+  <p class="heading">Journal entries</p>
+  <div class="app-section">
+    <div class="app-row">3 entries match these dates.</div>
+    <div class="app-row option">
+      <span class="choose">Choose Entries<small>3 chosen</small></span>
+      <span class="forward"><Icon name="back" size="1.2em" /></span>
+    </div>
+  </div>
+
+  <p class="heading">More detail for each entry</p>
+  <div class="app-section">
+    {
+      options.map((option) => (
+        <div class="app-row option">
+          <span>{option}</span>
+          <span class="switch" />
+        </div>
+      ))
+    }
+  </div>
+  <p class="footer">The date, place, difficulties, noise and what you tried are always included.</p>
+
+  <p class="heading">Questions for the appointment</p>
+  <div class="app-section">
+    <div class="app-row">
+      <strong>Question 1</strong>
+      <span>What could help me follow conversations in restaurants?</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .heading {
+    padding: calc(12 * var(--pt)) calc(34 * var(--pt)) 0;
+    font-size: calc(20 * var(--pt));
+    font-weight: 700;
+  }
+
+  .option {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .date {
+    margin-block: calc(-4 * var(--pt));
+    padding: calc(5 * var(--pt)) calc(12 * var(--pt));
+    border-radius: calc(18 * var(--pt));
+    background: var(--app-fill);
+  }
+
+  .choose {
+    display: grid;
+  }
+
+  small {
+    font-size: calc(15 * var(--pt));
+  }
+
+  .forward {
+    transform: scaleX(-1);
+  }
+
+  .switch {
+    position: relative;
+    width: calc(63 * var(--pt));
+    height: calc(28 * var(--pt));
+    border-radius: calc(14 * var(--pt));
+    background: var(--app-off);
+  }
+
+  /* The knob of an iOS switch is a wide pill. */
+  .switch::before {
+    content: '';
+    position: absolute;
+    inset: calc(2 * var(--pt)) auto calc(2 * var(--pt)) calc(2 * var(--pt));
+    width: calc(39 * var(--pt));
+    border-radius: calc(12 * var(--pt));
+    background: #fff;
+  }
+
+  .footer {
+    padding-inline: calc(34 * var(--pt));
+    font-size: calc(15 * var(--pt));
+  }
+</style>

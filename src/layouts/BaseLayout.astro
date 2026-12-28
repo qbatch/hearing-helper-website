@@ -5,24 +5,22 @@ import shareImage from '../assets/share.png';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { site } from '../config/site';
+import { sitePath } from '../lib/paths';
 
 interface Props {
   title: string;
   description: string;
   /** For pages that search engines should not list. */
   noindex?: boolean;
-  /** A note in the page source. Visitors do not see it on the page. */
-  sourceComment?: string;
 }
 
-const { title, description, noindex = false, sourceComment } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = await getImage({ src: shareImage, width: 1200, height: 630, format: 'png' });
 const imageUrl = new URL(image.src, Astro.site).href;
 ---
 
 <!doctype html>
-{sourceComment && <Fragment set:html={`<!-- ${sourceComment} -->`} />}
 <html lang="en-US">
   <head>
     <meta charset="utf-8" />
@@ -43,10 +41,17 @@ const imageUrl = new URL(image.src, Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e151f" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={sitePath('/favicon.png')} type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href={sitePath('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={sitePath('/sitemap-index.xml')} />
+    {/* Before the page is drawn, so that a chosen theme never flashes. See ThemeSwitch.astro */}
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('hearing-companion-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <Font cssVariable="--font-atkinson" preload />
   </head>
   <body>

@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../lib/paths';
 import Icon, { type IconName } from '../icons/Icon.astro';
 
 const facts: { icon: IconName; title: string; text: string }[] = [
@@ -25,7 +26,7 @@ const facts: { icon: IconName; title: string; text: string }[] = [
     <div class="statement">
       <h2 id="privacy-title">Audio is never recorded.</h2>
       <p class="lead">What you save stays on your device until you share it or delete it.</p>
-      <a class="action-link" href="/privacy/">Read the privacy policy <Icon name="arrow-right" size="1.25em" /></a>
+      <a class="action-link" href={sitePath('/privacy/')}>Read the privacy policy <Icon name="arrow-right" size="1.25em" /></a>
     </div>
     <ul>
       {

@@ -1,7 +1,7 @@
 ---
 import { report } from '../../data/samples';
 import Device from '../device/Device.astro';
-import ReportOptions from '../screens/ReportOptions.astro';
+import ReportDraftScreen from '../screens/ReportDraftScreen.astro';
 ---
 
 <section class="section" aria-labelledby="prepare-title">
@@ -65,12 +65,10 @@ import ReportOptions from '../screens/ReportOptions.astro';
       </div>
       <div class="picture">
         <Device
-          crop="top"
-          height={360}
           grouped
-          label="Part of a report draft on an iPhone. Under “More detail for each entry”, the switches for Ratings, Notes, and Device and program are all off."
+          label="A report draft on an iPhone, with the dates to cover, the journal entries and a question. Under “More detail for each entry”, the switches for Ratings, Notes, and Device and program are all off."
         >
-          <ReportOptions />
+          <ReportDraftScreen />
         </Device>
       </div>
     </div>
@@ -159,7 +157,7 @@ import ReportOptions from '../screens/ReportOptions.astro';
   }
 
   .picture {
-    width: min(100%, 24rem);
+    width: min(100%, var(--phone));
     margin-inline: auto;
   }
 
@@ -175,7 +173,7 @@ import ReportOptions from '../screens/ReportOptions.astro';
     }
 
     .choices {
-      grid-template-columns: minmax(0, 1fr) min(24rem, 42%);
+      grid-template-columns: minmax(0, 1fr) min(var(--phone), 42%);
       gap: var(--space-9);
     }
   }

@@ -60,11 +60,9 @@ const sizes = [
       </div>
       <div class="picture">
         <Device
-          crop="top"
-          height={540}
           label="Earlier captions on an iPhone, such as “If we take the early bus, we can have breakfast there.” Below them, a bar says “Reviewing earlier text” and has the button “New Text: Jump to Live”."
         >
-          <LiveCaptionsScreen captions={earlier} part="lower" isReviewing />
+          <LiveCaptionsScreen captions={earlier} isReviewing />
         </Device>
       </div>
     </div>
@@ -147,15 +145,9 @@ const sizes = [
   }
 
   .newest {
-    background: linear-gradient(var(--honey), var(--honey)) no-repeat 0 100% / 100% 0.09em;
+    background: linear-gradient(var(--honey-under), var(--honey-under)) no-repeat 0 100% / 100% 0.09em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .newest {
-      background-image: linear-gradient(var(--honey-line), var(--honey-line));
-    }
   }
 
   .details {
@@ -181,7 +173,7 @@ const sizes = [
   }
 
   .picture {
-    width: min(100%, 24rem);
+    width: min(100%, var(--phone));
     margin-inline: auto;
   }
 
@@ -219,7 +211,7 @@ const sizes = [
     }
 
     .row {
-      grid-template-columns: min(24rem, 42%) minmax(0, 1fr);
+      grid-template-columns: min(var(--phone), 42%) minmax(0, 1fr);
       gap: var(--space-9);
       align-items: center;
     }

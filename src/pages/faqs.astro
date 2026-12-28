@@ -1,6 +1,5 @@
 ---
 import FaqItem from '../components/FaqItem.astro';
-import OwnerDetail from '../components/OwnerDetail.astro';
 import { faqGroups } from '../data/faqs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -40,8 +39,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <section class="support" aria-labelledby="support">
       <h2 id="support">Still need help?</h2>
-      <p>Write to us, and tell us what you were trying to do.</p>
-      <p class="address"><OwnerDetail name="supportEmail" /></p>
+      <p>
+        Open a support ticket in the app, and tell us what you were trying to do. Our replies arrive in the app too.
+      </p>
     </section>
   </div>
 </BaseLayout>
@@ -92,17 +92,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     padding: clamp(1.5rem, 5vw, 3.5rem);
     border-radius: var(--radius-lg);
     background: var(--surface-tint);
-  }
-
-  .address {
-    font-size: var(--text-xl);
-    font-weight: 600;
-  }
-
-  .address :global(a) {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap);
   }
 
   @media (min-width: 60rem) {

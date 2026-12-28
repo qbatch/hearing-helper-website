@@ -1,9 +1,14 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
-import { siteUrl } from './src/config/site.ts';
+
+// The site is served from the root. Only the deployment workflow sets these, from the Pages
+// settings of the repository, because a github.io address includes the name of the repository.
+const site = process.env.SITE_ORIGIN || 'http://localhost:4321';
+const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
-  site: siteUrl,
+  site,
+  base,
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
