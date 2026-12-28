@@ -1,0 +1,118 @@
+---
+import FaqItem from '../components/FaqItem.astro';
+import OwnerDetail from '../components/OwnerDetail.astro';
+import { faqGroups } from '../data/faqs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="FAQs: captions, journal, reports and privacy | Hearing Companion"
+  description="Answers about Hearing Companion: supported iPhones and iPads, live captions, saved conversations, appointment reports, privacy, and how to contact support."
+>
+  <div class="wrap page">
+    <header>
+      <h1>Frequently asked questions</h1>
+      <nav aria-label="Topics">
+        <ul>
+          {
+            faqGroups.map(({ id, title }) => (
+              <li>
+                <a href={`#${id}`}>{title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    {
+      faqGroups.map(({ id, title, faqs }) => (
+        <section class="group" aria-labelledby={id}>
+          <h2 id={id}>{title}</h2>
+          <div class="list">
+            {faqs.map((faq) => (
+              <FaqItem faq={faq} linkable />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="support" aria-labelledby="support">
+      <h2 id="support">Still need help?</h2>
+      <p>Write to us, and tell us what you were trying to do.</p>
+      <p class="address"><OwnerDetail name="supportEmail" /></p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    display: grid;
+    gap: clamp(3rem, 2rem + 4vw, 5.5rem);
+    padding-block: var(--space-7) var(--space-9);
+  }
+
+  header {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  header ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+
+  .group {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+  }
+
+  .list {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .support {
+    display: grid;
+    gap: var(--space-3);
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border-radius: var(--radius-lg);
+    background: var(--surface-tint);
+  }
+
+  .address {
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+
+  .address :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+
+  @media (min-width: 60rem) {
+    .group {
+      grid-template-columns: 1fr 2.2fr;
+      gap: var(--space-8);
+    }
+
+    .group h2 {
+      padding-top: 1.1rem;
+    }
+  }
+</style>

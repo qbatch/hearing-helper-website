@@ -1,0 +1,102 @@
+---
+import Icon, { type IconName } from '../icons/Icon.astro';
+
+const facts: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'phone',
+    title: 'It happens on your device',
+    text: 'Speech is turned into text on your iPhone or iPad. It is not sent to us.',
+  },
+  {
+    icon: 'person',
+    title: 'There is no account',
+    text: 'You do not sign up or sign in. The app has no ads, analytics or tracking.',
+  },
+  {
+    icon: 'mic',
+    title: 'One permission',
+    text: 'The app asks for the microphone when you first start captions, and for nothing else.',
+  },
+];
+---
+
+<section class="section privacy" aria-labelledby="privacy-title">
+  <div class="wrap grid">
+    <div class="statement">
+      <h2 id="privacy-title">Audio is never recorded.</h2>
+      <p class="lead">What you save stays on your device until you share it or delete it.</p>
+      <a class="action-link" href="/privacy/">Read the privacy policy <Icon name="arrow-right" size="1.25em" /></a>
+    </div>
+    <ul>
+      {
+        facts.map(({ icon, title, text }) => (
+          <li>
+            <Icon name={icon} size="2rem" />
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .privacy {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .statement {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    justify-items: start;
+  }
+
+  h2 {
+    font-size: var(--text-4xl);
+  }
+
+  ul {
+    display: grid;
+    align-content: start;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  li :global(svg) {
+    color: var(--accent);
+  }
+
+  h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-9);
+    }
+
+    li:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+</style>

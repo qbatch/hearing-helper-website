@@ -1,0 +1,139 @@
+---
+import Device from '../device/Device.astro';
+import LiveCaptionsScreen from '../screens/LiveCaptionsScreen.astro';
+
+const captions = ['Our train is on platform two.', 'There’s time for coffee.'];
+---
+
+<section class="section easy" aria-labelledby="easy-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="easy-title">Made to be easy to read</h2>
+      <dl>
+        <div>
+          <dt>Large text</dt>
+          <dd>Captions start large and can go much larger. The rest of the app follows the text size of your device.</dd>
+        </div>
+        <div>
+          <dt>Light and dark</dt>
+          <dd>Choose the theme that is comfortable for your eyes, or let the app match your device.</dd>
+        </div>
+        <div>
+          <dt>Plain words</dt>
+          <dd>Buttons say what they do. A status always has words, never only a color or a sound.</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="devices">
+      <div class="ipad">
+        <Device
+          kind="ipad"
+          theme="dark"
+          label="The Listen screen on an iPad in the dark theme, with extra large white captions on black: “Our train is on platform two.” “There’s time for coffee.”"
+        >
+          <LiveCaptionsScreen captions={captions} size={46} microphone="iPad Microphone" isWide />
+        </Device>
+      </div>
+      {/* A small screen has no room for an iPad, so it shows the dark theme on an iPhone. */}
+      <div class="iphone dark">
+        <Device
+          theme="dark"
+          height={640}
+          label="The Listen screen on an iPhone in the dark theme, with white captions on black: “Our train is on platform two.” “There’s time for coffee.”"
+        >
+          <LiveCaptionsScreen captions={captions} />
+        </Device>
+      </div>
+      <div class="iphone">
+        <Device
+          theme="light"
+          height={640}
+          label="The same captions on an iPhone in the light theme, in black on white."
+        >
+          <LiveCaptionsScreen captions={captions} />
+        </Device>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .words {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  dl > div {
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  dt {
+    font-size: var(--text-xl);
+    font-weight: 650;
+  }
+
+  dd {
+    margin-top: var(--space-1);
+  }
+
+  .devices {
+    display: grid;
+    gap: var(--space-6);
+    justify-items: center;
+    margin-top: var(--space-7);
+  }
+
+  .iphone {
+    width: min(100%, 20rem);
+  }
+
+  .ipad {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .devices {
+      position: relative;
+      display: block;
+      max-width: 64rem;
+      margin-inline: auto;
+      padding-bottom: var(--space-7);
+    }
+
+    .ipad {
+      display: block;
+      width: 88%;
+    }
+
+    .iphone {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 29.5%;
+    }
+
+    .dark {
+      display: none;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .words {
+      grid-template-columns: 1fr 1.4fr;
+      gap: var(--space-8);
+    }
+
+    dl > div {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      gap: var(--space-5);
+      align-items: baseline;
+    }
+
+    dl > div:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+</style>

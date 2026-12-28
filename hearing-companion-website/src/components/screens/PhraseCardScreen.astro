@@ -1,0 +1,58 @@
+---
+/** `PhraseCard.swift`: one phrase in very large text. Captions continue behind it. */
+import Icon from '../icons/Icon.astro';
+import StatusBar from '../device/StatusBar.astro';
+
+interface Props {
+  /** All phrases are in the page. The page decides which one can be seen. */
+  phrases: { id: string; text: string }[];
+}
+---
+
+<StatusBar />
+<div class="top">
+  <span class="app-label">
+    <span class="mic"><Icon name="mic" size="1.25em" /></span>
+    Listening
+  </span>
+</div>
+<div class="phrases">
+  {Astro.props.phrases.map(({ id, text }) => <p data-phrase={id}>{text}</p>)}
+</div>
+<div class="app-controls close">
+  <span class="app-button is-primary"><Icon name="close" size="1.2em" />Close</span>
+</div>
+
+<style>
+  .top {
+    display: flex;
+    justify-content: center;
+    padding: calc(12 * var(--pt));
+    font-weight: 600;
+  }
+
+  .mic {
+    color: var(--app-accent);
+  }
+
+  .phrases {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    padding: calc(16 * var(--pt));
+  }
+
+  .phrases p {
+    grid-area: 1 / 1;
+    align-self: center;
+    font-size: calc(56 * var(--pt));
+    font-weight: 700;
+    line-height: 1.19;
+    text-align: center;
+    hyphens: none;
+  }
+
+  .close {
+    padding-bottom: calc(34 * var(--pt));
+  }
+</style>

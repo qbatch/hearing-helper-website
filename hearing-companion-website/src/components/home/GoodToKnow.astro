@@ -1,0 +1,45 @@
+---
+import { statements } from '../../data/statements';
+---
+
+<section class="section know" aria-labelledby="know-title">
+  <div class="wrap">
+    <h2 id="know-title">Good to know</h2>
+    <div class="statements">
+      <p>{statements.captionLimits}</p>
+      <p>{statements.notMedical}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .know {
+    background: var(--honey-soft);
+  }
+
+  .statements {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+  }
+
+  .statements p {
+    max-width: 24em;
+    padding-left: var(--space-5);
+    border-left: 6px solid var(--honey-line);
+    font-size: var(--text-2xl);
+    font-weight: 550;
+    line-height: 1.32;
+  }
+
+  @media (min-width: 64rem) {
+    .statements {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
+    }
+
+    .statements p {
+      font-size: 1.875rem;
+    }
+  }
+</style>

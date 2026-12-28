@@ -1,0 +1,70 @@
+---
+/** A link to the App Store, or a plain label until there is one. */
+import { appStoreUrl } from '../config/site';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+{
+  appStoreUrl ? (
+    <a class:list={['store', { compact }]} href={appStoreUrl}>
+      {compact ? 'Get the app' : 'Download on the App Store'}
+    </a>
+  ) : (
+    <span class:list={['store', 'soon', { compact }]}>
+      <span>Coming soon<span class="rest"> to the App Store</span></span>
+    </span>
+  )
+}
+
+<style>
+  .store {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.5rem;
+    padding: var(--space-3) var(--space-5);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    background: var(--button);
+    color: var(--on-button);
+    font-size: var(--text-lg);
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  a.store:hover {
+    background: var(--button-hover);
+    text-decoration: underline;
+  }
+
+  .soon {
+    border-color: var(--accent);
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .compact {
+    min-height: var(--tap);
+    padding: var(--space-1) var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  /* The full words stay available to screen readers. */
+  @media (max-width: 40rem) {
+    .compact .rest {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>

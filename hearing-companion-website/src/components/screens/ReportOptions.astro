@@ -1,0 +1,60 @@
+---
+/** `AppointmentFormView.swift`: the choices that are off until the user turns them on. */
+const options = ['Ratings', 'Notes', 'Device and program'];
+---
+
+<div class="part">
+  <p class="heading">More detail for each entry</p>
+  <div class="app-section">
+    {
+      options.map((option) => (
+        <div class="app-row option">
+          <span>{option}</span>
+          <span class="switch" />
+        </div>
+      ))
+    }
+  </div>
+  <p class="footer">The date, place, difficulties, noise and what you tried are always included.</p>
+</div>
+
+<style>
+  .part {
+    display: flow-root;
+    margin-block: auto;
+  }
+
+  .heading {
+    padding-inline: calc(34 * var(--pt));
+    font-size: calc(20 * var(--pt));
+    font-weight: 700;
+  }
+
+  .option {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .switch {
+    width: calc(63 * var(--pt));
+    height: calc(28 * var(--pt));
+    border-radius: calc(14 * var(--pt));
+    position: relative;
+    background: var(--app-off);
+  }
+
+  /* The knob of an iOS switch is a wide pill. */
+  .switch::before {
+    content: '';
+    position: absolute;
+    inset: calc(2 * var(--pt)) auto calc(2 * var(--pt)) calc(2 * var(--pt));
+    width: calc(39 * var(--pt));
+    border-radius: calc(12 * var(--pt));
+    background: #fff;
+  }
+
+  .footer {
+    padding-inline: calc(34 * var(--pt));
+    font-size: calc(15 * var(--pt));
+  }
+</style>

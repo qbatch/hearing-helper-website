@@ -1,0 +1,95 @@
+/* Design tokens. Components use these and never a color, size or space of their own. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand */
+  --blue: #0b5cad;
+  --blue-deep: #084a8c;
+
+  /* Neutrals, with a slight cool tint */
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-tint: #e8eff7;
+  --ink: #131e2b;
+  --ink-soft: #384657;
+  --line: #ccd6e1;
+  --line-strong: #6b7b8d;
+
+  /* Roles */
+  --link: var(--blue-deep);
+  --accent: var(--blue);
+  --button: var(--blue);
+  --button-hover: var(--blue-deep);
+  --on-button: #ffffff;
+  --focus: var(--blue);
+
+  /* The one supporting accent: a highlighter pen */
+  --honey: #ffe29a;
+  --honey-soft: #fff4d6;
+  --honey-line: #b98411;
+
+  /* The deep blue band */
+  --band: var(--blue-deep);
+  --band-ink: #ffffff;
+  --band-ink-soft: #d5e5f6;
+  --band-line: #4f82b7;
+
+  /* Type */
+  --font: var(--font-atkinson), system-ui, sans-serif;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: clamp(1.25rem, 1.18rem + 0.32vw, 1.4375rem);
+  --text-xl: clamp(1.4375rem, 1.32rem + 0.52vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.1vw, 2.375rem);
+  --text-3xl: clamp(2.125rem, 1.65rem + 2.1vw, 3.375rem);
+  --text-4xl: clamp(2.5rem, 1.75rem + 3.35vw, 4.5rem);
+  --leading: 1.6;
+  --leading-tight: 1.1;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section: clamp(4rem, 2.4rem + 6vw, 7.5rem);
+
+  /* Layout */
+  --page: 76rem;
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+  --measure: 38rem;
+  --radius: 0.75rem;
+  --radius-lg: 1.25rem;
+  --tap: 2.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e151f;
+    --surface: #172230;
+    --surface-tint: #1c2a3b;
+    --ink: #eef3f8;
+    --ink-soft: #c0ccd9;
+    --line: #2f3f52;
+    --line-strong: #8497ab;
+
+    --link: #4c95f0;
+    --accent: #4c95f0;
+    --button: #2474ce;
+    --button-hover: #1c6bc4;
+    --focus: #8fc0ff;
+
+    --honey: #5a4408;
+    --honey-soft: #221f18;
+    --honey-line: #d9a93a;
+
+    --band: #0a2c50;
+    --band-ink-soft: #c6d9ee;
+    --band-line: #3d6a99;
+  }
+}

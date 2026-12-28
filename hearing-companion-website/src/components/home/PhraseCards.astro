@@ -1,0 +1,128 @@
+---
+/**
+ * Choose a phrase to see its card. This is a group of radio buttons and a little CSS,
+ * so it needs no script and works with a keyboard.
+ */
+import { phrases } from '../../data/samples';
+import Device from '../device/Device.astro';
+import PhraseCardScreen from '../screens/PhraseCardScreen.astro';
+---
+
+<div class="cards">
+  <div class="words">
+    <h3 id="phrases-title">Phrase cards, for when you need a moment</h3>
+    <p>
+      Show a request in very large text to the person speaking. The app never says it aloud, and captions go on behind the
+      card.
+    </p>
+    <fieldset>
+      <legend>Try it: choose a phrase</legend>
+      {
+        phrases.map(({ id, text }, index) => (
+          <label>
+            <input type="radio" name="phrase" value={id} checked={index === 0} />
+            <span>{text}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+  </div>
+  <div class="picture">
+    <Device height={640}>
+      <PhraseCardScreen phrases={phrases} />
+    </Device>
+  </div>
+</div>
+
+<style>
+  .cards {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .words {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+  }
+
+  fieldset {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 30rem;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: var(--space-3);
+    padding: 0;
+    font-weight: 600;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 3.5rem;
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+
+  label:hover {
+    border-color: var(--accent);
+  }
+
+  label:has(:checked) {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+    background: var(--surface-tint);
+  }
+
+  label:has(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  input {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  .picture {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+
+  /* The first card shows unless another phrase is chosen. */
+  .picture :global([data-phrase]) {
+    visibility: hidden;
+  }
+
+  .cards:not(:has([value='slowly']:checked, [value='write']:checked)) .picture :global([data-phrase='repeat']),
+  .cards:has([value='slowly']:checked) .picture :global([data-phrase='slowly']),
+  .cards:has([value='write']:checked) .picture :global([data-phrase='write']) {
+    visibility: visible;
+  }
+
+  @media (min-width: 56rem) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr) min(24rem, 42%);
+      gap: var(--space-9);
+    }
+  }
+</style>

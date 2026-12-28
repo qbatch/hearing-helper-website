@@ -1,0 +1,40 @@
+---
+import { shortFaqs } from '../../data/faqs';
+import FaqItem from '../FaqItem.astro';
+import Icon from '../icons/Icon.astro';
+---
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="wrap grid">
+    <div class="intro">
+      <h2 id="faq-title">Common questions</h2>
+      <a class="action-link" href="/faqs/">See all questions <Icon name="arrow-right" size="1.25em" /></a>
+    </div>
+    <div class="list">{shortFaqs.map((faq) => <FaqItem faq={faq} />)}</div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    justify-items: start;
+  }
+
+  .list {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: 1fr 1.7fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

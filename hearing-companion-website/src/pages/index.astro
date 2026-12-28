@@ -1,0 +1,29 @@
+---
+import Closing from '../components/home/Closing.astro';
+import EasyToRead from '../components/home/EasyToRead.astro';
+import GoodToKnow from '../components/home/GoodToKnow.astro';
+import Hero from '../components/home/Hero.astro';
+import HowItHelps from '../components/home/HowItHelps.astro';
+import Listen from '../components/home/Listen.astro';
+import Note from '../components/home/Note.astro';
+import Prepare from '../components/home/Prepare.astro';
+import Privacy from '../components/home/Privacy.astro';
+import ShortFaq from '../components/home/ShortFaq.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Hearing Companion: live captions, journal and appointment reports"
+  description="A free iPhone and iPad app that shows nearby speech as large text, keeps a private listening journal, and helps you prepare for hearing care appointments."
+>
+  <Hero />
+  <HowItHelps />
+  <Listen />
+  <Note />
+  <Prepare />
+  <Privacy />
+  <EasyToRead />
+  <GoodToKnow />
+  <ShortFaq />
+  <Closing />
+</BaseLayout>

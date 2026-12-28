@@ -1,0 +1,94 @@
+---
+import AppStoreAction from '../AppStoreAction.astro';
+import Device from '../device/Device.astro';
+import Icon from '../icons/Icon.astro';
+import LiveCaptionsScreen from '../screens/LiveCaptionsScreen.astro';
+
+const captions = ['Shall we sit |by the window? |It’s a bit quieter |over there.', 'And they just |baked the bread.', 'I’ll ask |for a menu.'];
+---
+
+<section class="wrap hero">
+  <div class="words">
+    <h1>Follow conversations in <span class="mark">large, readable text.</span></h1>
+    <p class="lead">
+      Hearing Companion shows nearby speech as text on your iPhone or iPad. It also helps you note what was difficult and
+      prepare for hearing care appointments.
+    </p>
+    <div class="actions">
+      <AppStoreAction />
+      <a class="action-link" href="#features">See how it works <Icon name="down" size="1.25em" /></a>
+    </div>
+    <p class="free">Free. No account needed.</p>
+  </div>
+  <div class="picture">
+    <Device
+      label="The Listen screen on an iPhone. The status says Listening. Below it, large captions read: “Shall we sit by the window? It’s a bit quieter over there.” “And they just baked the bread.” “I’ll ask for a menu.” At the bottom are the buttons Pause and Stop."
+    >
+      <LiveCaptionsScreen captions={captions} size={36} animate />
+    </Device>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: center;
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .words {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  h1 {
+    max-width: 12em;
+  }
+
+  /* A highlighter pen behind the words that matter most. */
+  .mark {
+    background: linear-gradient(var(--honey), var(--honey)) no-repeat 0 82% / 100% 0.42em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .lead {
+    max-width: 33rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-2);
+  }
+
+  .free {
+    font-weight: 600;
+  }
+
+  .picture {
+    width: min(100%, 22.5rem);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 56rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) min(21.5rem, 42%);
+      gap: var(--space-8);
+      padding-block: var(--space-5) var(--space-9);
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) min(23rem, 42%);
+      gap: var(--space-9);
+      padding-right: calc(var(--gutter) + var(--space-7));
+    }
+  }
+</style>

@@ -1,0 +1,236 @@
+/**
+ * Every question and answer on the site. The FAQs page shows all of them, and the landing page
+ * shows those with `onLanding`.
+ *
+ * Answers are HTML, one string for each paragraph. `{{supportEmail}}` and other names in double
+ * braces come from `src/config/site.ts` and `src/data/statements.ts`. An `id` is a public link:
+ * do not change it after the site is published.
+ */
+export interface Faq {
+  id: string;
+  question: string;
+  answer: string[];
+  onLanding?: boolean;
+}
+
+export interface FaqGroup {
+  id: string;
+  title: string;
+  faqs: Faq[];
+}
+
+export const faqGroups: FaqGroup[] = [
+  {
+    id: 'getting-started',
+    title: 'Getting started',
+    faqs: [
+      {
+        id: 'what-it-does',
+        question: 'What does Hearing Companion do, and who is it for?',
+        answer: [
+          'It does three things. <strong>Listen</strong> shows nearby speech as text. <strong>Note</strong> gives you a private journal for listening situations that were difficult. <strong>Prepare</strong> turns the journal entries and questions you choose into a report for a hearing care appointment.',
+          'It is for adults who have difficulty understanding speech, with or without hearing aids. You can use one part of the app without the others.',
+          'Family members and hearing care professionals can read what you choose to share with them.',
+        ],
+      },
+      {
+        id: 'price-and-account',
+        question: 'What does it cost, and do I need an account?',
+        onLanding: true,
+        answer: [
+          'The app is free. There is no subscription, there are no ads, and no features are locked.',
+          'You do not need an account. You can start as soon as the app is installed.',
+        ],
+      },
+      {
+        id: 'supported-devices',
+        question: 'Which devices does it work on? Is there an Android app?',
+        onLanding: true,
+        answer: [
+          'It works on iPhone and iPad with iOS 26 or iPadOS 26 or later. There is no Android app and no Apple Watch app.',
+          'Live captions also need a device that supports Apple’s speech model. If yours does not, the app tells you, and you can still use the journal and appointment reports.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'live-captions',
+    title: 'Live captions',
+    faqs: [
+      {
+        id: 'start-captions',
+        question: 'How do I start captions?',
+        answer: [
+          'Tap Start Listening on Home, or open the Listen tab. Then tap Start. The app asks if people nearby know. Tap “Yes, Start” when they do.',
+          'Tap Pause to take a break, and Stop when you have finished. Captions also stop if you leave the app, lock your device or take a phone call. Tap Resume to go on.',
+        ],
+      },
+      {
+        id: 'microphone-permission',
+        question: 'Why does the app ask to use the microphone?',
+        answer: [
+          'Captions need the microphone to pick up nearby speech. The app asks the first time you start captions. It is the only permission the app asks for.',
+          'If you said no, open the Settings app on your device, choose Apps, then Hearing Companion, and turn on Microphone.',
+        ],
+      },
+      {
+        id: 'offline-and-speech-model',
+        question: 'Do captions work without an internet connection?',
+        onLanding: true,
+        answer: [
+          'Yes, once Apple’s speech model for your caption language is on your device. It may already be there.',
+          'If it is missing, the app asks before it downloads the model. For the download you need an internet connection and enough free storage. After that, captions work offline.',
+        ],
+      },
+      {
+        id: 'caption-languages',
+        question: 'Which languages can captions show?',
+        answer: [
+          'English (United States) and English (United Kingdom). You can change the caption language in the Listen tab or in Settings. The app does not translate.',
+        ],
+      },
+      {
+        id: 'wrong-captions',
+        question: 'Why are captions sometimes wrong?',
+        answer: [
+          'Captions are made automatically. Noise, distance, and several people talking at once can make them harder to follow. The text may also change while someone is still speaking.',
+          '{{captionLimits}}',
+        ],
+      },
+      {
+        id: 'better-results',
+        question: 'What can I do to get better results?',
+        answer: [
+          'Place your device near the person speaking, with nothing covering the microphone. If you can, choose a quieter spot and ask people to speak one at a time.',
+          'Captions can still be wrong, so ask again when something matters. A phrase card such as “Could you write that down?” can help you ask.',
+        ],
+      },
+      {
+        id: 'who-is-speaking',
+        question: 'Do captions show who is speaking?',
+        answer: ['No. The app shows the words, but it does not recognize voices or label the people who speak.'],
+      },
+      {
+        id: 'telling-people-nearby',
+        question: 'Should I tell people nearby that I am using captions?',
+        answer: [
+          'Yes. Captions can show what anyone near you says, so tell people before you start. You could say: “I am using captions to help me follow. Is that all right?”',
+          'The rules about capturing conversations differ from place to place. Please follow the law where you are.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'saved-conversations-and-journal',
+    title: 'Saved conversations and journal',
+    faqs: [
+      {
+        id: 'what-is-saved',
+        question: 'Are captions saved?',
+        answer: [
+          'Only if you save them. After you tap Stop, choose Save Text. If you do not save, the text is gone when you discard it or close the app.',
+          'In a very long conversation, the oldest text is removed to make room for new text, and the app tells you. That is roughly after an hour of listening.',
+        ],
+      },
+      {
+        id: 'edit-and-delete',
+        question: 'Can I change or delete what I saved?',
+        answer: [
+          'You can edit or delete a journal entry at any time. You can rename or delete a saved conversation, but you cannot change its words.',
+          'To find saved conversations, open the Listen tab and tap Saved Conversations. There is no search inside them.',
+        ],
+      },
+      {
+        id: 'conversations-stay-separate',
+        question: 'Are conversations added to my journal or to a report?',
+        answer: [
+          'No. Saved conversations are separate. The app never adds them to your journal or to a report.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'appointment-reports',
+    title: 'Appointment reports',
+    faqs: [
+      {
+        id: 'what-is-in-a-report',
+        question: 'What is in a report, and what is left out?',
+        answer: [
+          'You choose the dates to cover. All journal entries from those dates are included at first, and you can turn off any you want to leave out. For each entry, the report shows the date, the place, what was difficult, the noise level and what you tried. It also counts how often you recorded each place and difficulty, and lists up to 10 questions.',
+          'Your ratings, your notes, and your device and program names are left out unless you turn them on.',
+        ],
+      },
+      {
+        id: 'pdf-and-plain-text',
+        question: 'Can I print a report or send it by email?',
+        answer: [
+          'Yes. You can share a report as a PDF, which is best for printing, or as plain text. Tap Preview Report first to see exactly what will be shared. Then tap Share and choose where to send it.',
+        ],
+      },
+      {
+        id: 'clinical-assessment',
+        question: 'Is the report a clinical assessment?',
+        answer: [
+          'No. The report repeats and counts what you wrote. It does not explain it, score it or suggest a cause. It says so at the top: “User-reported observations; not a clinical assessment.”',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'privacy-and-data',
+    title: 'Privacy and data',
+    faqs: [
+      {
+        id: 'recording-and-storage',
+        question: 'Is audio recorded, and where is my information kept?',
+        onLanding: true,
+        answer: [
+          'Audio is never recorded. Speech is turned into text on your device.',
+          'What you save stays on your device. The app does not send it to us, and it does not sync with your other devices. If you back up your device, the backup may include what you saved. Our <a href="/privacy/">privacy policy</a> has the details.',
+        ],
+      },
+      {
+        id: 'new-device-and-export',
+        question: 'How do I export my data or move to a new device?',
+        answer: [
+          'Open Settings on Home, then Privacy and Data, then Export All Data. This makes one file with everything you saved. The file is not encrypted, so keep it somewhere safe.',
+          'You can keep the file as a copy, but this version of the app cannot import it on a new device.',
+        ],
+      },
+      {
+        id: 'delete-everything',
+        question: 'How do I delete everything?',
+        answer: [
+          'Open Settings on Home, then Privacy and Data, then Delete All Data. This removes your conversations, journal entries, appointment drafts and settings from the app. You cannot undo it.',
+          'You can also delete the app from your device. Neither one affects backups, or copies you already shared or exported.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'safety-and-support',
+    title: 'Safety and support',
+    faqs: [
+      {
+        id: 'medical-use-and-emergencies',
+        question: 'Can I use the app for medical information or in an emergency?',
+        onLanding: true,
+        answer: [
+          'Please do not rely on it for either. {{notMedical}}',
+          'In an emergency, contact your local emergency services directly. For questions about your hearing, talk to a hearing care professional.',
+        ],
+      },
+      {
+        id: 'contact-support',
+        question: 'How do I contact support?',
+        answer: [
+          'Write to us at {{supportEmail}}. Tell us which iPhone or iPad you have, which version of iOS or iPadOS it uses, and what happened.',
+          'Please do not send conversations, journal entries or health information. We cannot see anything in your app, so describe the problem in your own words.',
+        ],
+      },
+    ],
+  },
+];
+
+export const shortFaqs: Faq[] = faqGroups.flatMap(({ faqs }) => faqs).filter(({ onLanding }) => onLanding);

@@ -1,0 +1,27 @@
+---
+import Icon, { type IconName } from '../icons/Icon.astro';
+
+interface Props {
+  current: 'Home' | 'Listen' | 'Journal';
+  /** An iPad shows the tabs at the top, as words. */
+  isWide?: boolean;
+}
+
+const tabs: { name: Props['current']; icon: IconName }[] = [
+  { name: 'Home', icon: 'home' },
+  { name: 'Listen', icon: 'captions' },
+  { name: 'Journal', icon: 'book' },
+];
+const { current, isWide = false } = Astro.props;
+---
+
+<div class:list={['app-tabs', { 'is-wide': isWide }]}>
+  {
+    tabs.map(({ name, icon }) => (
+      <span class:list={['app-tab', { 'is-current': name === current }]}>
+        {!isWide && <Icon name={icon} size="calc(25 * var(--pt))" />}
+        {name}
+      </span>
+    ))
+  }
+</div>

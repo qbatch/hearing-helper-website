@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import { Font, getImage } from 'astro:assets';
+import shareImage from '../assets/share.png';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { site } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** For pages that search engines should not list. */
+  noindex?: boolean;
+  /** A note in the page source. Visitors do not see it on the page. */
+  sourceComment?: string;
+}
+
+const { title, description, noindex = false, sourceComment } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = await getImage({ src: shareImage, width: 1200, height: 630, format: 'png' });
+const imageUrl = new URL(image.src, Astro.site).href;
+---
+
+<!doctype html>
+{sourceComment && <Fragment set:html={`<!-- ${sourceComment} -->`} />}
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hearing Companion. Follow conversations in large, readable text." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e151f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Font cssVariable="--font-atkinson" preload />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <SiteHeader />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    z-index: 10;
+    top: var(--space-2);
+    left: var(--space-2);
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius);
+    background: var(--button);
+    color: var(--on-button);
+    font-weight: 650;
+    transform: translateY(-200%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
+  main {
+    /* Keeps decoration at the edges from adding a horizontal scroll bar. */
+    overflow-x: clip;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  @media print {
+    .skip {
+      display: none;
+    }
+  }
+</style>

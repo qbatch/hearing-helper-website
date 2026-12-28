@@ -1,0 +1,194 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-base);
+  line-height: var(--leading);
+  /* `anywhere` also lets grid columns become narrower than their longest word. */
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 650;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  /* The cap keeps long words whole when text is enlarged on a small screen. */
+  font-size: min(var(--text-4xl), 12vw);
+  letter-spacing: -0.022em;
+}
+
+h2 {
+  font-size: min(var(--text-3xl), 12vw);
+  letter-spacing: -0.018em;
+}
+
+h3 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.008em;
+  line-height: 1.25;
+}
+
+p {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+[id] {
+  scroll-margin-top: var(--space-6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Shared helpers */
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.lead {
+  color: var(--ink-soft);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A link on its own line, tall enough to tap */
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  font-weight: 600;
+}
+
+/* A value that the owner still has to fill in. See src/config/site.ts */
+.placeholder {
+  padding: 0.05em 0.3em;
+  border: 1px dashed var(--honey-line);
+  border-radius: 4px;
+  background: var(--honey-soft);
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (forced-colors: active) {
+  .placeholder {
+    border-style: solid;
+  }
+}
+
+@media print {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-tint: #fff;
+    --ink: #000;
+    --ink-soft: #000;
+    --link: #000;
+    --honey-soft: #fff;
+    --text-base: 11pt;
+    --text-lg: 12pt;
+    --text-xl: 13pt;
+    --text-2xl: 15pt;
+    --text-3xl: 17pt;
+    --text-4xl: 24pt;
+    --section: 0;
+    --gutter: 0;
+    --measure: none;
+    color-scheme: light;
+  }
+
+  body {
+    line-height: 1.45;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+}

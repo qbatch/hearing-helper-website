@@ -1,0 +1,55 @@
+---
+/** `HomeView.swift`: three actions, each with one sentence. */
+import Icon, { type IconName } from '../icons/Icon.astro';
+import StatusBar from '../device/StatusBar.astro';
+
+const actions: { title: string; icon: IconName; text: string; isPrimary?: boolean }[] = [
+  { title: 'Start Listening', icon: 'captions', text: 'See nearby speech as text.', isPrimary: true },
+  { title: 'Log Experience', icon: 'note', text: 'Note what was difficult about a listening situation.' },
+  {
+    title: 'Prepare Appointment',
+    icon: 'calendar',
+    text: 'Turn your journal entries and questions into a report to bring with you.',
+  },
+];
+---
+
+<StatusBar />
+<div class="app-nav">
+  <span></span>
+  <span></span>
+  <span class="app-nav-button">Settings</span>
+</div>
+<div class="title">Home</div>
+<div class="actions">
+  {
+    actions.map(({ title, icon, text, isPrimary }) => (
+      <div class="action">
+        <span class:list={['app-button', { 'is-primary': isPrimary }]}>
+          <Icon name={icon} size="1.25em" />
+          {title}
+        </span>
+        <p>{text}</p>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .title {
+    padding: 0 calc(16 * var(--pt)) calc(8 * var(--pt));
+    font-size: calc(34 * var(--pt));
+    font-weight: 700;
+  }
+
+  .actions {
+    display: grid;
+    gap: calc(32 * var(--pt));
+    padding: calc(16 * var(--pt));
+  }
+
+  .action {
+    display: grid;
+    gap: calc(12 * var(--pt));
+  }
+</style>

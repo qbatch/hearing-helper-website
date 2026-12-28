@@ -1,0 +1,110 @@
+---
+/**
+ * One question that opens and closes without a script. The link anchor is inside the answer,
+ * because browsers open a closed `details` when a link leads into it.
+ */
+import type { Faq } from '../data/faqs';
+import { fillTokens } from '../lib/tokens';
+import Icon from './icons/Icon.astro';
+
+interface Props {
+  faq: Faq;
+  /** Adds the anchor and a link to it. Only the FAQs page has them. */
+  linkable?: boolean;
+}
+
+const { faq, linkable = false } = Astro.props;
+---
+
+<details>
+  <summary>
+    <h3>{faq.question}</h3>
+    <Icon name="down" size="1.5rem" />
+  </summary>
+  <div class="answer" id={linkable ? faq.id : undefined}>
+    {faq.answer.map((paragraph) => <p set:html={fillTokens(paragraph)} />)}
+    {
+      linkable && (
+        <a class="permalink" href={`#${faq.id}`}>
+          Link to this answer<span class="visually-hidden">: {faq.question}</span>
+        </a>
+      )
+    }
+  </div>
+</details>
+
+<style>
+  details {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 4rem;
+    padding-block: var(--space-4);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  summary :global(svg) {
+    color: var(--accent);
+  }
+
+  details[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .answer {
+    display: grid;
+    gap: var(--space-3);
+    padding-bottom: var(--space-5);
+    /* Keeps the question in view when a link opens the answer. */
+    scroll-margin-top: 8rem;
+  }
+
+  .permalink {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-height: var(--tap);
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    summary :global(svg) {
+      transition: transform 0.2s ease-out;
+    }
+  }
+
+  @media print {
+    details::details-content {
+      content-visibility: visible;
+      height: auto;
+    }
+
+    .permalink,
+    summary :global(svg) {
+      display: none;
+    }
+  }
+</style>

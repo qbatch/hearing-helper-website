@@ -1,0 +1,241 @@
+---
+import Device from '../device/Device.astro';
+import LiveCaptionsScreen from '../screens/LiveCaptionsScreen.astro';
+import PhraseCards from './PhraseCards.astro';
+
+const conversation = [
+  'I found the old photo albums in the attic.',
+  'There’s one from the lake. Do you remember the red boat?',
+  'You were the only one who could row it straight.',
+];
+
+const earlier = [
+  'We should bring the big basket this time.',
+  'The market opens at nine on Saturday.',
+  'If we take the early bus, we can have breakfast there.',
+  'They have the good peaches again.',
+];
+
+const sizes = [
+  { name: 'Standard', points: 28 },
+  { name: 'Large', points: 36 },
+  { name: 'Extra large', points: 46 },
+];
+---
+
+<section aria-labelledby="listen-title">
+  <div class="band">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="listen-title">Listen: read along as&nbsp;people&nbsp;talk</h2>
+        <p>
+          Tap Start, and speech around you appears as text. Your device does the work itself, so captions also work without
+          an internet connection once Apple’s speech model is on it.
+        </p>
+      </div>
+      <figure>
+        <figcaption>A sample conversation</figcaption>
+        {
+          conversation.map((line, index) => (
+            <p class="caption">
+              {index === conversation.length - 1 ? <span class="newest">{line}</span> : line}
+            </p>
+          ))
+        }
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap section details">
+    <div class="row">
+      <div class="words">
+        <h3>Missed something? Scroll back.</h3>
+        <p>
+          Scroll up to read earlier text. It stays still while you read, even when people keep talking. Tap Jump to Live
+          when you are ready to catch up.
+        </p>
+        <p>
+          In a very long conversation, the oldest text makes room for new text. The app tells you when that happens.
+        </p>
+      </div>
+      <div class="picture">
+        <Device
+          crop="top"
+          height={540}
+          label="Earlier captions on an iPhone, such as “If we take the early bus, we can have breakfast there.” Below them, a bar says “Reviewing earlier text” and has the button “New Text: Jump to Live”."
+        >
+          <LiveCaptionsScreen captions={earlier} part="lower" isReviewing />
+        </Device>
+      </div>
+    </div>
+
+    <div class="sizes">
+      <div class="words">
+        <h3>Three caption sizes</h3>
+        <p>Pick the one that suits you. Captions also grow with the text size you have set on your device.</p>
+      </div>
+      <dl>
+        {
+          sizes.map(({ name, points }) => (
+            <div>
+              <dt>{name}</dt>
+              <dd style={`--size:${points / 16}rem`}>Captions will look like this.</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <PhraseCards />
+
+    <div class="keep">
+      <h3>Keep the text, or let it go</h3>
+      <p>
+        Captions are kept only if you save them. You can read, rename, copy or delete a saved conversation, or share it as
+        text. If you do not save, the text is gone when you discard it or close the app.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    padding-block: var(--section);
+    background: var(--band);
+    color: var(--band-ink);
+  }
+
+  .band .wrap {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .intro h2 {
+    max-width: 14em;
+  }
+
+  .intro p {
+    color: var(--band-ink-soft);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+
+  figure {
+    display: grid;
+    gap: 0.55em;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--band-line);
+    font-size: clamp(1.875rem, 0.95rem + 4.1vw, 4.25rem);
+  }
+
+  figcaption {
+    color: var(--band-ink-soft);
+    font-size: var(--text-base);
+  }
+
+  .caption {
+    max-width: 18em;
+    font-weight: 550;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .newest {
+    background: linear-gradient(var(--honey), var(--honey)) no-repeat 0 100% / 100% 0.09em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .newest {
+      background-image: linear-gradient(var(--honey-line), var(--honey-line));
+    }
+  }
+
+  .details {
+    display: grid;
+    gap: clamp(4rem, 2.5rem + 6vw, 8rem);
+  }
+
+  .words {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .details :global(h3) {
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+  }
+
+  .row,
+  .sizes {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .picture {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+
+  dl > div {
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  dl > div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  dt {
+    color: var(--ink-soft);
+  }
+
+  dd {
+    font-size: var(--size);
+    font-weight: 550;
+    line-height: 1.2;
+  }
+
+  .keep {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 2px solid var(--ink);
+  }
+
+  @media (min-width: 56rem) {
+    .band .intro {
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-8);
+      align-items: end;
+    }
+
+    .row {
+      grid-template-columns: min(24rem, 42%) minmax(0, 1fr);
+      gap: var(--space-9);
+      align-items: center;
+    }
+
+    .row .picture {
+      order: -1;
+    }
+
+    .sizes {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-8);
+    }
+
+    .keep {
+      grid-template-columns: 1fr 1.4fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+import Device from '../device/Device.astro';
+import JournalEntryScreen from '../screens/JournalEntryScreen.astro';
+
+const label =
+  'A journal entry on an iPhone. When it happened: November 14, 2026 at 12:30 PM. Where: Restaurant or café. What was difficult: Background noise and Several people talking. Note: We were seated next to the kitchen. I missed most of the jokes. Background noise: Noisy. Speech clarity: Hard. Listening effort: High. What you tried: Moved to a table by the window.';
+---
+
+<section class="section note" aria-labelledby="note-title">
+  <div class="wrap grid">
+    <div class="words">
+      <h2 id="note-title">Note: remember how it&nbsp;really&nbsp;went</h2>
+      <p class="lead">
+        Details fade before the next appointment comes around. A private journal keeps them for you, on your device.
+      </p>
+      <div class="lists">
+        <div>
+          <h3>Tap to choose</h3>
+          <ul>
+            <li>Where you were</li>
+            <li>What was difficult</li>
+            <li>How noisy it was</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Add if you like</h3>
+          <ul>
+            <li>What you tried</li>
+            <li>A note in your own words</li>
+            <li>Ratings for speech clarity, sound comfort and listening effort</li>
+            <li>The names you use for your device and program</li>
+          </ul>
+        </div>
+      </div>
+      <p>
+        One difficulty, rating or note is enough for an entry. You can edit it, delete it, or filter your journal by date
+        whenever you want.
+      </p>
+    </div>
+    <div class="picture">
+      <Device label={label} height={880} crop="bottom" grouped>
+        <JournalEntryScreen />
+      </Device>
+    </div>
+  </div>
+</section>
+
+<style>
+  .note {
+    background: var(--surface-tint);
+  }
+
+  /* The device runs off the bottom of the section. */
+  .note {
+    padding-bottom: 0;
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .words {
+    display: grid;
+    gap: var(--space-5);
+    align-content: center;
+  }
+
+  .lists {
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+    margin-block: var(--space-3);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-left: 1.2em;
+    line-height: 1.45;
+  }
+
+  li::marker {
+    color: var(--accent);
+  }
+
+  .picture {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 36rem) {
+    .lists {
+      grid-template-columns: 1fr 1.35fr;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) min(24rem, 42%);
+      gap: var(--space-9);
+    }
+
+    .words {
+      padding-bottom: var(--section);
+    }
+  }
+</style>

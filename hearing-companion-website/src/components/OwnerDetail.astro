@@ -1,0 +1,11 @@
+---
+/** Shows a value from site.ts: highlighted while it is a placeholder, and a link if it is an email address. */
+import type { SiteKey } from '../config/site';
+import { ownerDetail } from '../lib/tokens';
+
+interface Props {
+  name: SiteKey;
+}
+---
+
+<Fragment set:html={ownerDetail(Astro.props.name)} />
