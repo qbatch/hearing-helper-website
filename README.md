@@ -1,6 +1,6 @@
 # Hearing Companion website
 
-The marketing and legal website for the Hearing Companion app. It is a static [Astro](https://astro.build) site, published with GitHub Pages. It has no cookies, analytics or requests to other servers. The only script runs the light and dark buttons.
+The marketing and legal website for the Hearing Companion app. It is a static [Astro](https://astro.build) site, published with GitHub Pages. It is at <https://hearinghelper.lixul.com>. It has no cookies, analytics or requests to other servers. The only script runs the light and dark buttons.
 
 ## Run it
 
@@ -44,9 +44,15 @@ The site uses a text wordmark, because the app has no finished icon yet. When it
 
 Before the first run, open the repository on GitHub, go to **Settings > Pages**, and set **Source** to **GitHub Actions**. For a private repository, GitHub Pages needs a paid GitHub plan.
 
-The site is then at `https://qbatch.github.io/hearing-helper-website/`. GitHub adds the repository name to every address without its own domain.
+The site is served from the root of `hearinghelper.lixul.com`. To set that up, or to change the domain:
 
-To serve the site from the root of your own domain, enter the domain in **Settings > Pages** and run the workflow again. It reads the address from there, so the code does not change. Search engines read `robots.txt` only at the top of a domain, so it has an effect only once you do this.
+1. In the DNS of `lixul.com`, add a `CNAME` record for `hearinghelper` that points to `qbatch.github.io`.
+2. In **Settings > Pages**, enter `hearinghelper.lixul.com` as the custom domain. When GitHub offers it, turn on **Enforce HTTPS**.
+3. Run the workflow again. It reads the address from the Pages settings, for the canonical links, the sitemap and `robots.txt`.
+
+A build on your own computer uses the address in `astro.config.mjs`. If the domain changes, change it there and in the app too.
+
+**The app links to `/privacy/`, `/terms/` and `/faqs/`** (`WebsitePage.swift` in `hearing-helper-app`). Do not rename or remove these pages: versions of the app that are already installed keep the old links.
 
 ## Packages
 

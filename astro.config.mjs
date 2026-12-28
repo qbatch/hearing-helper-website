@@ -1,9 +1,10 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
-// The site is served from the root. Only the deployment workflow sets these, from the Pages
-// settings of the repository, because a github.io address includes the name of the repository.
-const site = process.env.SITE_ORIGIN || 'http://localhost:4321';
+// The site is served from the root of its own domain. Only the deployment workflow sets these two, from
+// the Pages settings of the repository, so the site also works at a github.io address, which includes
+// the name of the repository.
+const site = process.env.SITE_ORIGIN || 'https://hearinghelper.lixul.com';
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
