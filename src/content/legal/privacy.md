@@ -9,7 +9,7 @@ summary:
   - "<strong>There is no account,</strong> and the app has no ads, analytics or tracking. We do not sell personal data."
   - "<strong>You decide what to share.</strong> When you share or export something, the copy is outside the app and outside our control."
   - "<strong>You can delete everything</strong> in the app at any time."
-  - "<strong>We receive only what you send in a support ticket.</strong> If you never open one, the app sends us nothing. GitHub, which hosts this website, logs visitors’ IP addresses."
+  - "<strong>We receive something from the app only if you use support.</strong> Then we get your ticket, basic facts about the app and your device, and a random ID that brings our replies back to you. If you never use support, the app sends us nothing. GitHub, which hosts this website, logs visitors’ IP addresses."
 summaryNote: This summary is here to help. The full policy below is the one that applies.
 ---
 
@@ -21,7 +21,7 @@ If you have a question about privacy, open a support ticket in the app. We reply
 
 ## 2. The microphone and audio
 
-The app uses the microphone for one purpose: live captions. It asks for your permission the first time you start captions. It does not ask for any other permission.
+The app uses the microphone for one purpose: live captions. It asks for your permission the first time you start captions. The only other permission the app can ask for is to send you notifications, and only after you have sent us a support ticket. Section 11 explains this.
 
 While captions are on, audio is processed in your device’s memory and turned into text there. Audio is never recorded, never written to a file and never sent to us.
 
@@ -39,12 +39,14 @@ The app stores what you choose to save, and your settings:
 - **Journal entries:** when and where something happened, what was difficult, the noise level and, if you add them, ratings, notes, what you tried, and device and program names.
 - **Appointment drafts:** the report name, dates, chosen entries, your choices about what to include, and your questions.
 - **Settings:** caption size, caption language, theme, and similar choices.
+- **Recent app activity:** which screens were opened, which kinds of action were done and whether they worked, error codes, and times. It never contains your captions, titles, notes, questions or anything else you typed. It stays on your device unless you add it to a support ticket.
+- **Support:** if you use it, a random support ID, and any ticket that could not be sent yet.
 
 What you write may say something about your health. For example, a journal entry may describe your hearing. You decide whether to write it, and it stays on your device unless you share it.
 
 ## 5. What we receive from the app
 
-The app does not send us any of the content described above. We cannot see it, and we cannot restore it for you. The one thing you can send us from the app is a support ticket, described in section 11.
+The app does not send us any of the content described above. We cannot see it, and we cannot restore it for you. We receive information from the app only if you use support, as described in section 11. The content described above is part of that only if you type it into a ticket or show it in a screenshot.
 
 The app has no account, no sign-in, no analytics, no advertising, no tracking and no sync between devices. It contains no advertising or analytics software from other companies. We do not sell personal data, and we do not share it for advertising.
 
@@ -55,6 +57,7 @@ Some things around the app are run by Apple, under Apple’s own terms and [priv
 - **The speech model.** Captions need a speech model from Apple. If it is not on your device, the app asks before downloading it. The download comes from Apple.
 - **The App Store.** Apple handles your download and updates of the app. Apple may give us totals, such as the number of downloads. These do not tell us who you are.
 - **Device backups.** If you back up your device, the backup may include what you saved in the app. Your backup settings decide where it is kept.
+- **Reply notifications.** If you allow them, Apple’s push notification service delivers them to your device.
 - **Diagnostics.** If you have chosen in your device settings to share diagnostics with app developers, Apple may send us crash reports and similar technical data.
 
 ## 7. When you share or export
@@ -79,11 +82,13 @@ What you save stays on your device until you delete it. You can:
 
 - delete a single conversation, journal entry or appointment draft
 - use Delete All Data in the app, under Settings, then Privacy and Data
-- delete the app, which deletes its data from that device.
+- delete the app, which deletes what you saved from that device.
 
 Deletion in the app cannot be undone. It does not affect device backups, or copies you have already shared or exported. Deleting removes information from the app, but it is not a special secure erase: technical traces may remain in the app’s storage on your device for some time.
 
-It also does not delete support tickets that we have already received. Section 11 explains how to ask for that.
+Delete All Data also deletes the recent app activity and tickets that were not sent yet. It asks our support server to remove the push token described in section 11, which needs an internet connection. If you still allow notifications when you use the app again, it sends the token again, so that we can tell you about replies to your earlier tickets.
+
+It does not delete support tickets that we have already received, and it keeps the random support ID, so that you can still read our replies. The ID can also stay on your device after you delete the app. Section 11 explains how to remove both.
 
 ## 10. Security
 
@@ -93,11 +98,26 @@ No app or device is completely secure. Anyone who can unlock your device can ope
 
 ## 11. Support tickets
 
-You contact us by opening a support ticket in the app. When you send a ticket, we receive what you put in it, and the technical information needed to show our replies in your app. We use this to answer you, to solve the problem and to improve the app. Companies that run the ticket system for us may process it on our behalf.
+You contact us by opening a support ticket in the app. This is what we receive, and when:
+
+- **A random support ID.** The app gets it the first time you open Report a problem or My tickets. It connects your tickets to our replies. It is not your Apple Account or an advertising ID, and it does not tell us your name.
+- **Your ticket.** The topic, the subject, your messages and our replies. We do not ask for your name or email address.
+- **Basic facts, with every ticket.** The version of the app, the version of iOS or iPadOS, whether you use an iPhone or an iPad, and the language of the app.
+- **A screenshot, only if you add one.** The app removes details such as the location and the camera before it sends the picture.
+- **Recent app activity, only if you add it.** The app shows it to you first. Section 4 describes what is in it.
+- **A push token, only if you allow notifications.** This is an address that Apple gives the app on your device. We use it only to tell you that we have replied.
+
+As with any internet connection, our support server also receives your IP address. We use it to protect the server from misuse.
+
+We use all of this to answer you, to solve the problem and to improve the app. We do not use it for advertising or tracking. Companies that run the ticket system for us may process it on our behalf.
+
+**Reply notifications.** After you send your first ticket, the app asks if it may notify you. A notification says that we have replied and names the ticket. It does not contain the reply. You can turn notifications off at any time in the Settings app on your device. The next time you open Hearing Companion with an internet connection, it asks our server to remove the push token.
+
+**Removing the support ID.** In the app, open Settings, then Privacy and Data, then Reset Support Identity. This removes the ID from your device and stops notifications. After that, the app can no longer show your earlier tickets, and we can no longer reply to you there. We still have the tickets themselves.
 
 Please do not put conversations, journal entries or health information in a ticket. We do not need them to help you.
 
-We keep tickets for as long as we need them to help you and to meet our legal duties. Then we delete them. To ask us to delete your tickets sooner, tell us in a ticket. Please do this before you delete the app, because our replies arrive there.
+We keep tickets for as long as we need them to help you and to meet our legal duties. Then we delete them. To ask us to delete your tickets sooner, tell us in a ticket. Please do this before you reset the support identity or delete the app, because our replies arrive there.
 
 ## 12. This website
 

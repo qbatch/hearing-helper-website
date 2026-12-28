@@ -69,7 +69,7 @@ export const faqGroups: FaqGroup[] = [
         id: 'microphone-permission',
         question: 'Why does the app ask to use the microphone?',
         answer: [
-          'Captions need the microphone to pick up nearby speech. The app asks the first time you start captions. It is the only permission the app asks for.',
+          'Captions need the microphone to pick up nearby speech. The app asks the first time you start captions. The only other permission it can ask for is to send you notifications, and only after you have contacted support.',
           'If you said no, open the Settings app on your device, choose Apps, then Hearing Companion, and turn on Microphone.',
         ],
       },
@@ -203,7 +203,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'How do I delete everything?',
         answer: [
           'Open Settings on Home, then Privacy and Data, then Delete All Data. This removes your conversations, journal entries, appointment drafts and settings from the app. You cannot undo it.',
-          'You can also delete the app from your device. Neither one affects backups, or copies you already shared or exported.',
+          'You can also delete the app from your device. Neither one affects backups, copies you already shared or exported, or support tickets you already sent us. Our <a href="/privacy/#11-support-tickets">privacy policy</a> explains how to have tickets deleted.',
         ],
       },
     ],
@@ -225,8 +225,17 @@ export const faqGroups: FaqGroup[] = [
         id: 'contact-support',
         question: 'How do I contact support?',
         answer: [
-          'Open a support ticket in the app. Our replies arrive in the app too. This is the only way to contact support: we have no support email address or phone number.',
-          'Tell us which iPhone or iPad you have, which version of iOS or iPadOS it uses, and what happened. We receive only what you put in a ticket, and we cannot see your conversations or your journal. Please leave those, and any health information, out of it.',
+          'In the app, open Settings on Home, then Contact Support, then Report a problem. Our replies arrive in the app too, under My tickets. This is the only way to contact support: we have no support email address or phone number.',
+          'Tell us what you were doing and what happened. The app adds its version, your version of iOS or iPadOS, and whether you use an iPhone or an iPad. You can also add a screenshot and a list of recent app activity.',
+          'We cannot see your conversations or your journal. Please leave those, and any health information, out of the ticket and the screenshot.',
+        ],
+      },
+      {
+        id: 'reply-notifications',
+        question: 'Why does the app ask to send notifications?',
+        answer: [
+          'To tell you when we have replied to a support ticket. The app asks only after you have sent your first ticket, and it sends no other notifications.',
+          'A notification does not show the reply itself. If you say no, you can still read our replies in the app, under My tickets.',
         ],
       },
     ],
