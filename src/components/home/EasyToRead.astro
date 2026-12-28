@@ -2,7 +2,14 @@
 import Device from '../device/Device.astro';
 import LiveCaptionsScreen from '../screens/LiveCaptionsScreen.astro';
 
-const captions = ['Our train is on platform two.', 'There’s time for coffee.'];
+const captions = [
+  'Our train is on platform two.',
+  'There’s time for coffee.',
+  'The café by the stairs has a quiet table at the back.',
+  'I’ll get the tickets. You find us a seat.',
+  'Do you want milk in yours?',
+];
+const spoken = captions.map((caption) => `“${caption}”`).join(' ');
 ---
 
 <section class="section easy" aria-labelledby="easy-title">
@@ -29,7 +36,7 @@ const captions = ['Our train is on platform two.', 'There’s time for coffee.']
         <Device
           kind="ipad"
           theme="dark"
-          label="The Listen screen on an iPad in the dark theme, with extra large white captions on black: “Our train is on platform two.” “There’s time for coffee.”"
+          label={`The Listen screen on an iPad in the dark theme, with extra large white captions on black: ${spoken}`}
         >
           <LiveCaptionsScreen captions={captions} size={46} microphone="iPad Microphone" isWide />
         </Device>
@@ -38,7 +45,7 @@ const captions = ['Our train is on platform two.', 'There’s time for coffee.']
       <div class="iphone dark">
         <Device
           theme="dark"
-          label="The Listen screen on an iPhone in the dark theme, with white captions on black: “Our train is on platform two.” “There’s time for coffee.”"
+          label={`The Listen screen on an iPhone in the dark theme, with white captions on black: ${spoken}`}
         >
           <LiveCaptionsScreen captions={captions} />
         </Device>
@@ -88,29 +95,29 @@ const captions = ['Our train is on platform two.', 'There’s time for coffee.']
   }
 
   /*
-   * Both devices are at the same scale: a phone is 71.5 mm wide, and this iPad 195.4 mm.
-   * The phone covers only the frame of the iPad, not its screen.
+   * Both devices are at the same scale: the phone is 71.5 mm wide, and the iPad 281.6 mm.
+   * The phone stands in front of an empty corner of the iPad, so it hides no words or buttons.
    */
   @media (min-width: 40rem) {
     .devices {
-      --ipad: 75.5%;
+      --ipad: 88%;
       position: relative;
       display: block;
-      max-width: 60rem;
+      max-width: 64rem;
       margin-inline: auto;
     }
 
     .ipad {
       display: block;
       width: var(--ipad);
-      padding-block: 7% 3%;
+      padding-bottom: 4%;
     }
 
     .iphone {
       position: absolute;
       right: 0;
       bottom: 0;
-      width: calc(var(--ipad) * 71.5 / 195.4);
+      width: calc(var(--ipad) * 71.5 / 281.6);
     }
 
     .dark {
