@@ -42,16 +42,18 @@ const lines = captions.map((caption) => caption.split('|').map((text) => ({ text
   )
 }
 <div class:list={['head', { wide: isWide }]}>
-  <span class="app-label status">
-    <span class="mic">
-      <Icon name="mic" size="1.25em" />
+  <div class="state">
+    <span class="app-label status">
+      <span class="mic">
+        <Icon name="mic" size="1.25em" />
+      </span>
+      Listening
     </span>
-    Listening
-  </span>
-  <span class="app-label input">
-    <Icon name="mic" size="1.2em" />
-    {microphone}
-  </span>
+    <span class="app-label input">
+      <Icon name="mic" size="1.2em" />
+      {microphone}
+    </span>
+  </div>
   <span class="app-small-button">
     <Icon name="phrase" size="1.3em" />
     Show a Phrase
@@ -88,13 +90,15 @@ const lines = captions.map((caption) => caption.split('|').map((text) => ({ text
   )
 }
 
-<div class="app-controls">
-  <div class:list={['buttons', { wide: isWide }]}>
-    <span class="app-button"><Icon name="pause" size="1.2em" />Pause</span>
-    <span class="app-button is-primary"><Icon name="stop" size="1.2em" />Stop</span>
+<div class="bottom">
+  <div class="app-controls">
+    <div class:list={['buttons', { wide: isWide }]}>
+      <span class="app-button"><Icon name="pause" size="1.2em" />Pause</span>
+      <span class="app-button is-primary"><Icon name="stop" size="1.2em" />Stop</span>
+    </div>
   </div>
+  {!isWide && <TabBar current="Listen" />}
 </div>
-{!isWide && <TabBar current="Listen" />}
 
 <style>
   .head {
@@ -103,6 +107,18 @@ const lines = captions.map((caption) => caption.split('|').map((text) => ({ text
     flex-direction: column;
     gap: calc(8 * var(--pt));
     padding: calc(8 * var(--pt)) calc(16 * var(--pt));
+  }
+
+  /* With room for it, the phrase button is beside the status. */
+  .head.wide {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .state {
+    display: grid;
+    gap: calc(4 * var(--pt));
+    align-content: start;
   }
 
   .status {
@@ -155,6 +171,12 @@ const lines = captions.map((caption) => caption.split('|').map((text) => ({ text
     font-weight: 600;
   }
 
+  /* The bar of the buttons goes on behind the tabs. */
+  .bottom {
+    flex: none;
+    background: var(--app-bar);
+  }
+
   .buttons {
     display: flex;
     flex: 1;
@@ -162,7 +184,7 @@ const lines = captions.map((caption) => caption.split('|').map((text) => ({ text
   }
 
   .buttons.wide {
-    max-width: calc(600 * var(--pt));
+    max-width: calc(800 * var(--pt));
     margin-inline: auto;
   }
 
@@ -170,7 +192,7 @@ const lines = captions.map((caption) => caption.split('|').map((text) => ({ text
   .head.wide,
   .captions.wide {
     width: 100%;
-    max-width: calc(800 * var(--pt));
+    max-width: calc(832 * var(--pt));
     margin-inline: auto;
   }
 

@@ -39,6 +39,7 @@ The app stores what you choose to save, and your settings:
 - **Journal entries:** when and where something happened, what was difficult, the noise level and, if you add them, ratings, notes, what you tried, and device and program names.
 - **Appointment drafts:** the report name, dates, chosen entries, your choices about what to include, and your questions.
 - **Settings:** caption size, caption language, theme, and similar choices.
+- **Rating requests:** how many times you saved a conversation or shared a report, and the date and app version of the last request for a rating. The app uses this only to decide when it may ask again. It is never sent to us.
 - **Recent app activity:** which screens were opened, which kinds of action were done and whether they worked, error codes, and times. It never contains your captions, titles, notes, questions or anything else you typed. It stays on your device unless you add it to a support ticket.
 - **Support:** if you use it, a random support ID, and any ticket that could not be sent yet.
 
@@ -56,6 +57,7 @@ Some things around the app are run by Apple, under Apple’s own terms and [priv
 
 - **The speech model.** Captions need a speech model from Apple. If it is not on your device, the app asks before downloading it. The download comes from Apple.
 - **The App Store.** Apple handles your download and updates of the app. Apple may give us totals, such as the number of downloads. These do not tell us who you are.
+- **Ratings and reviews.** The app may ask you to rate it. Apple shows this request, and the app does not learn whether you answered or what you chose. If you write a review, it is public on the App Store, under the name you use there.
 - **Device backups.** If you back up your device, the backup may include what you saved in the app. Your backup settings decide where it is kept.
 - **Reply notifications.** If you allow them, Apple’s push notification service delivers them to your device.
 - **Diagnostics.** If you have chosen in your device settings to share diagnostics with app developers, Apple may send us crash reports and similar technical data.
@@ -86,7 +88,7 @@ What you save stays on your device until you delete it. You can:
 
 Deletion in the app cannot be undone. It does not affect device backups, or copies you have already shared or exported. Deleting removes information from the app, but it is not a special secure erase: technical traces may remain in the app’s storage on your device for some time.
 
-Delete All Data also deletes the recent app activity and tickets that were not sent yet. It asks our support server to remove the push token described in section 11, which needs an internet connection. If you still allow notifications when you use the app again, it sends the token again, so that we can tell you about replies to your earlier tickets.
+Delete All Data also deletes the recent app activity, the record of rating requests, and tickets that were not sent yet. It asks our support server to remove the push token described in section 11, which needs an internet connection. If you still allow notifications when you use the app again, it sends the token again, so that we can tell you about replies to your earlier tickets.
 
 It does not delete support tickets that we have already received, and it keeps the random support ID, so that you can still read our replies. The ID can also stay on your device after you delete the app. Section 11 explains how to remove both.
 

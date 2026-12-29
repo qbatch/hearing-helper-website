@@ -86,7 +86,7 @@ export const faqGroups: FaqGroup[] = [
         id: 'caption-languages',
         question: 'Which languages can captions show?',
         answer: [
-          'English (United States) and English (United Kingdom). You can change the caption language in the Listen tab or in Settings. The app does not translate.',
+          'English (United States) and English (United Kingdom). You can change the caption language in the Listen tab or in the Settings tab. The app does not translate.',
         ],
       },
       {
@@ -137,7 +137,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'Can I change or delete what I saved?',
         answer: [
           'You can edit or delete a journal entry at any time. You can rename or delete a saved conversation, but you cannot change its words.',
-          'To find saved conversations, open the Listen tab and tap Saved Conversations. There is no search inside them.',
+          'To find saved conversations, tap Saved Conversations on Home or in the Listen tab. There is no search inside them.',
         ],
       },
       {
@@ -194,7 +194,7 @@ export const faqGroups: FaqGroup[] = [
         id: 'new-device-and-export',
         question: 'How do I export my data or move to a new device?',
         answer: [
-          'Open Settings on Home, then Privacy and Data, then Export All Data. This makes one file with everything you saved. The file is not encrypted, so keep it somewhere safe.',
+          'Open the Settings tab, then Privacy and Data, then Export All Data. This makes one file with everything you saved. The file is not encrypted, so keep it somewhere safe.',
           'You can keep the file as a copy, but this version of the app cannot import it on a new device.',
         ],
       },
@@ -202,7 +202,7 @@ export const faqGroups: FaqGroup[] = [
         id: 'delete-everything',
         question: 'How do I delete everything?',
         answer: [
-          'Open Settings on Home, then Privacy and Data, then Delete All Data. This removes your conversations, journal entries, appointment drafts and settings from the app. You cannot undo it.',
+          'Open the Settings tab, then Privacy and Data, then Delete All Data. This removes your conversations, journal entries, appointment drafts and settings from the app. You cannot undo it.',
           'You can also delete the app from your device. Neither one affects backups, copies you already shared or exported, or support tickets you already sent us. Our <a href="/privacy/#11-support-tickets">privacy policy</a> explains how to have tickets deleted.',
         ],
       },
@@ -225,7 +225,7 @@ export const faqGroups: FaqGroup[] = [
         id: 'contact-support',
         question: 'How do I contact support?',
         answer: [
-          'In the app, open Settings on Home, then Contact Support, then Report a problem. Our replies arrive in the app too, under My tickets. This is the only way to contact support: we have no support email address or phone number.',
+          'In the app, open the Settings tab, then Contact Support, then Report a problem. Our replies arrive in the app too, under My tickets. This is the only way to contact support: we have no support email address or phone number.',
           'Tell us what you were doing and what happened. The app adds its version, your version of iOS or iPadOS, and whether you use an iPhone or an iPad. You can also add a screenshot and a list of recent app activity.',
           'We cannot see your conversations or your journal. Please leave those, and any health information, out of the ticket and the screenshot.',
         ],

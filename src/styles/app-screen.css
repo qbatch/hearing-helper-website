@@ -16,6 +16,13 @@
   --app-button: light-dark(#0b5cad, #2474ce);
   --app-destructive: light-dark(#b3141c, #ff8580);
   --app-off: light-dark(#e3e3e6, #39393d);
+  /* A secondary button: the accent color, thinned */
+  --app-tinted: light-dark(#cdddea, #19283b);
+  --app-prompt: light-dark(#66666b, #a9a9ae);
+  --app-chevron: light-dark(#c5c5c7, #5a5a5e);
+  --app-tab-bar: light-dark(#f8f8f8, #202022);
+  --app-tab-current: light-dark(#e7e7e7, #0a0a0a);
+  --app-tab-line: light-dark(#dedee0, #3a3a3c);
 
   position: relative;
   display: flex;
@@ -104,36 +111,54 @@
 .app-tabs {
   display: grid;
   flex: none;
-  grid-template-columns: repeat(3, 1fr);
-  margin: calc(4 * var(--pt)) auto calc(25 * var(--pt));
-  padding: calc(4 * var(--pt));
+  /* The longest name, Appointments, needs more room than the others. */
+  grid-template-columns: repeat(3, calc(60 * var(--pt))) calc(90 * var(--pt)) calc(60 * var(--pt));
+  width: max-content;
+  margin: 0 auto calc(21 * var(--pt));
+  padding: calc(4 * var(--pt)) calc(15 * var(--pt));
   border-radius: calc(32 * var(--pt));
-  background: var(--app-fill);
+  background: var(--app-tab-bar);
+  box-shadow: 0 0 0 1px var(--app-tab-line);
+}
+
+/* A list scrolls behind the tabs. It fades out there, so that no half lines show below them. */
+.app-scroll:has(+ .app-tabs) {
+  mask-image: linear-gradient(#000 calc(100% - 60 * var(--pt)), transparent calc(100% - 40 * var(--pt)));
+}
+
+.app-scroll + .app-tabs {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .app-tab {
   display: grid;
   justify-items: center;
   gap: calc(1 * var(--pt));
-  min-width: calc(94 * var(--pt));
-  padding: calc(6 * var(--pt)) calc(8 * var(--pt)) calc(5 * var(--pt));
+  margin-inline: calc(-10 * var(--pt));
+  padding-block: calc(6 * var(--pt)) calc(5 * var(--pt));
   border-radius: calc(28 * var(--pt));
   font-size: calc(11 * var(--pt));
   font-weight: 600;
 }
 
 .app-tab.is-current {
-  background: var(--app-bg);
+  background: var(--app-tab-current);
   color: var(--app-accent);
 }
 
 .app-tabs.is-wide {
-  margin-block: 0 calc(4 * var(--pt));
+  grid-template-columns: repeat(5, auto);
+  margin-block: 0 calc(10 * var(--pt));
+  padding-inline: calc(4 * var(--pt));
 }
 
 .is-wide .app-tab {
-  padding-block: calc(8 * var(--pt));
-  font-size: calc(15 * var(--pt));
+  margin-inline: 0;
+  padding: calc(7 * var(--pt)) calc(16 * var(--pt));
+  font-size: calc(17 * var(--pt));
 }
 
 /* What does not fit is cut off, as on a real screen that scrolls. */
@@ -157,10 +182,10 @@
   align-items: center;
   justify-content: center;
   gap: calc(8 * var(--pt));
-  min-height: calc(58 * var(--pt));
+  min-height: calc(73 * var(--pt));
   padding-inline: calc(16 * var(--pt));
   border-radius: calc(14 * var(--pt));
-  background: var(--app-fill);
+  background: var(--app-tinted);
   color: var(--app-accent);
   font-size: calc(20 * var(--pt));
   font-weight: 700;
@@ -176,9 +201,9 @@
   align-items: center;
   align-self: flex-start;
   gap: calc(8 * var(--pt));
-  min-height: calc(50 * var(--pt));
+  min-height: calc(57 * var(--pt));
   padding-inline: calc(14 * var(--pt));
-  border-radius: calc(25 * var(--pt));
+  border-radius: calc(29 * var(--pt));
   background: var(--app-fill);
   color: var(--app-accent);
   font-weight: 600;
@@ -188,12 +213,12 @@
   display: flex;
   flex: none;
   gap: calc(12 * var(--pt));
-  padding: calc(14 * var(--pt)) calc(16 * var(--pt));
+  padding: calc(16 * var(--pt));
   background: var(--app-bar);
 }
 
 .is-ipad .app-controls {
-  padding-bottom: calc(28 * var(--pt));
+  padding-bottom: calc(37 * var(--pt));
 }
 
 /* Lists */

@@ -25,6 +25,22 @@ export const journalEntry: Row[] = [
   { label: 'What you tried', value: 'Moved to a table by the window' },
 ];
 
+/** The latest entries on Home, newest first. They are the same ones as in the report below. */
+export const recentEntries = [
+  {
+    place: 'Restaurant or café',
+    when: 'December 5, 2026 at 1:15 PM',
+    highlight: 'Background noise and Several people talking',
+    icon: 'dining',
+  },
+  {
+    place: 'Home or family',
+    when: 'November 22, 2026 at 6:00 PM',
+    highlight: 'Distance from the speaker and Missed words',
+    icon: 'home',
+  },
+] as const;
+
 export interface ReportGroup {
   heading?: string;
   rows: string[];
