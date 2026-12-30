@@ -34,9 +34,14 @@ For a link to another page, use `sitePath('/faqs/')` in a component. In the lega
 
 When you change the privacy policy or the terms, change `effectiveDate` too.
 
-## Add the app icon
+## The app icon
 
-The site uses a text wordmark, because the app has no finished icon yet. When it does, replace `favicon.svg`, `favicon.png` and `apple-touch-icon.png` in `public/`, and add the icon beside the name in `src/components/SiteHeader.astro`. `src/assets/share.png` is the picture shown when someone shares a link.
+The icon is the same as in the app. Its source is `docs/app-icon-concepts/3-voice-to-text.svg` in `hearing-helper-app`. If it changes there, change it here too:
+
+- `src/components/AppIcon.astro`: beside the name in the header
+- `public/favicon.svg` and `public/favicon.png` (48 by 48): the browser tab, with the symbol a little larger
+- `public/apple-touch-icon.png` (180 by 180): a bookmark on the Home Screen, without rounded corners, because iOS adds them
+- `src/assets/share.png` (1200 by 630): the picture shown when someone shares a link, with the symbol before the name
 
 ## Deploy it
 

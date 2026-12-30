@@ -1,6 +1,7 @@
 ---
 import { site } from '../config/site';
 import { sitePath } from '../lib/paths';
+import AppIcon from './AppIcon.astro';
 import AppStoreAction from './AppStoreAction.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 
@@ -13,7 +14,10 @@ const path = Astro.url.pathname;
 ---
 
 <header class="wrap header">
-  <a class="wordmark" href={sitePath('/')} aria-current={path === sitePath('/') ? 'page' : undefined}>{site.name}</a>
+  <a class="wordmark" href={sitePath('/')} aria-current={path === sitePath('/') ? 'page' : undefined}>
+    <AppIcon />
+    {site.name}
+  </a>
   <nav aria-label="Main">
     <ul>
       {
@@ -44,6 +48,7 @@ const path = Astro.url.pathname;
   .wordmark {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-2);
     min-height: var(--tap);
     color: var(--ink);
     font-size: 1.25rem;

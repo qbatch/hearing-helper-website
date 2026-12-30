@@ -1,0 +1,31 @@
+---
+/**
+ * The app's icon, as on the Home Screen. It is drawn from `docs/app-icon-concepts/3-voice-to-text.svg`
+ * in `hearing-helper-app`, and `public/favicon.svg` has the same shapes. It is decoration: the name of
+ * the app always stands beside it.
+ */
+---
+
+<svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+  <linearGradient id="app-icon-blue" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1024">
+    <stop offset="0" stop-color="#0b5cad"></stop>
+    <stop offset="1" stop-color="#0a4c94"></stop>
+  </linearGradient>
+  <rect width="1024" height="1024" rx="230" fill="url(#app-icon-blue)"></rect>
+  <path
+    d="M224.5 680A333 333 0 1 1 512 845C390 845 270 848 196 836C306 800 290 692 396 692H530A50 50 0 0 0 530 592H396C300 592 282 652 224.5 680Z"
+    fill="#fff"
+    stroke="#fff"
+    stroke-width="24"
+    stroke-linejoin="round"></path>
+  <path d="M384 376H558M384 509H630" stroke="url(#app-icon-blue)" stroke-width="76" stroke-linecap="round"></path>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    flex: none;
+    width: 1.6em;
+    height: 1.6em;
+  }
+</style>
