@@ -1,0 +1,29 @@
+---
+/** `BrandMark` in `ListeningMark.swift`: the app's logo in one color, from `design/logo/mark.svg` there. */
+interface Props {
+  /** In points of the device */
+  side: number;
+  color: string;
+}
+
+const { side, color } = Astro.props;
+---
+
+<svg viewBox="155 155 714 714" style={`--side:${side};color:${color}`} aria-hidden="true" focusable="false">
+  <path
+    d="M224.5 680A333 333 0 1 1 512 845C390 845 270 848 196 836C306 800 290 692 396 692H530A50 50 0 0 0 530 592H396C300 592 282 652 224.5 680ZM384 326H558A50 50 0 0 1 558 426H384A50 50 0 0 1 384 326ZM384 459H630A50 50 0 0 1 630 559H384A50 50 0 0 1 384 459Z"
+    fill="currentColor"
+    fill-rule="evenodd"
+    stroke="currentColor"
+    stroke-width="24"
+    stroke-linejoin="round"></path>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    flex: none;
+    width: calc(var(--side) * var(--pt));
+    height: calc(var(--side) * var(--pt));
+  }
+</style>

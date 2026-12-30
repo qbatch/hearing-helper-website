@@ -2,7 +2,7 @@
 /** `HomeView.swift`: captions first, then the other actions and the latest journal entries. */
 import { recentEntries } from '../../data/samples';
 import { site } from '../../config/site';
-import Mark from '../device/Mark.astro';
+import Logo from '../device/Logo.astro';
 import StatusBar from '../device/StatusBar.astro';
 import TabBar from '../device/TabBar.astro';
 import Icon from '../icons/Icon.astro';
@@ -14,7 +14,7 @@ import Icon from '../icons/Icon.astro';
     <strong class="name">{site.name}</strong>
 
     <div class="start">
-      <Mark side={104} bubble="#ffffff" strokes="var(--app-button)" />
+      <Logo side={104} color="#ffffff" />
       <div>
         <strong>Start Listening</strong>
         <span>See nearby speech as text.</span>
