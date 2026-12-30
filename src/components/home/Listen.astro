@@ -1,5 +1,6 @@
 ---
 import Device from '../device/Device.astro';
+import Icon from '../icons/Icon.astro';
 import LiveCaptionsScreen from '../screens/LiveCaptionsScreen.astro';
 import PhraseCards from './PhraseCards.astro';
 
@@ -16,6 +17,8 @@ const earlier = [
   'They have the good peaches again.',
 ];
 
+const across = ['Did you find the garden easily?', 'We walked past the old library.', 'It took us ten minutes.'];
+
 const sizes = [
   { name: 'Standard', points: 28 },
   { name: 'Large', points: 36 },
@@ -29,7 +32,7 @@ const sizes = [
       <div class="intro">
         <h2 id="listen-title">Listen: read along as&nbsp;people&nbsp;talk</h2>
         <p>
-          Tap Start, and speech around you appears as text. Your device does the work itself, so captions also work without
+          Tap Start Listening, and speech around you appears as text. Your device does the work itself, so captions also work without
           an internet connection once Apple’s speech model is on it.
         </p>
       </div>
@@ -60,17 +63,43 @@ const sizes = [
       </div>
       <div class="picture">
         <Device
-          label="Earlier captions on an iPhone, such as “If we take the early bus, we can have breakfast there.” Below them, a bar says “Reviewing earlier text” and has the button “New Text: Jump to Live”."
+          label="Earlier captions on an iPhone, such as “If we take the early bus, we can have breakfast there.” Below them are the button “New Text: Jump to Live” and the words “Reviewing earlier text”."
         >
           <LiveCaptionsScreen captions={earlier} isReviewing />
         </Device>
       </div>
     </div>
 
+    <div class="row turn">
+      <div class="words">
+        <h3>Turn the iPhone, not the words</h3>
+        <p>
+          The microphone is at the bottom of an iPhone. Tap Turn Screen, then turn the iPhone around so that the bottom points
+          at the person speaking. The text stays the right way up for you.
+        </p>
+        <p>
+          Captions use the microphone of your device, or of a wired headset. They do not use AirPods or other Bluetooth
+          headsets, which are made to pick up your own voice.
+        </p>
+      </div>
+      <figure class="picture">
+        <figcaption><Icon name="mic" size="1.25em" /> This end points at the speaker</figcaption>
+        <Device
+          turned
+          label="An iPhone held upside down. The captions are the right way up for the reader: “Did you find the garden easily?” “We walked past the old library.” “It took us ten minutes.”"
+        >
+          <LiveCaptionsScreen captions={across} isTurned />
+        </Device>
+      </figure>
+    </div>
+
     <div class="sizes">
       <div class="words">
         <h3>Three caption sizes</h3>
-        <p>Pick the one that suits you. Captions also grow with the text size you have set on your device.</p>
+        <p>
+          Pick the one that suits you. To change it while people talk, tap Text Size: captions do not stop. They also grow with
+          the text size you have set on your device.
+        </p>
       </div>
       <dl>
         {
@@ -123,7 +152,7 @@ const sizes = [
     line-height: 1.5;
   }
 
-  figure {
+  .band figure {
     display: grid;
     gap: 0.55em;
     padding-top: var(--space-5);
@@ -131,7 +160,7 @@ const sizes = [
     font-size: clamp(1.875rem, 0.95rem + 4.1vw, 4.25rem);
   }
 
-  figcaption {
+  .band figcaption {
     color: var(--band-ink-soft);
     font-size: var(--text-base);
   }
@@ -177,6 +206,19 @@ const sizes = [
     margin-inline: auto;
   }
 
+  .turn figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    font-weight: 600;
+  }
+
+  .turn figcaption :global(svg) {
+    color: var(--accent);
+  }
+
   dl > div {
     padding-block: var(--space-4);
     border-top: 1px solid var(--line);
@@ -216,8 +258,12 @@ const sizes = [
       align-items: center;
     }
 
-    .row .picture {
+    .row:not(.turn) .picture {
       order: -1;
+    }
+
+    .row.turn {
+      grid-template-columns: minmax(0, 1fr) min(var(--phone), 42%);
     }
 
     .sizes {

@@ -3,7 +3,7 @@ import Device from '../device/Device.astro';
 import JournalEntryScreen from '../screens/JournalEntryScreen.astro';
 
 const label =
-  'A journal entry on an iPhone. When it happened: November 14, 2026 at 12:30 PM. Where: Restaurant or café. What was difficult: Background noise and Several people talking. Note: We were seated next to the kitchen. I missed most of the jokes. Background noise: Noisy. Speech clarity: Hard. Listening effort: High. What you tried: Moved to a table by the window.';
+  'A journal entry on an iPhone. When it happened: November 14, 2026 at 12:30 PM. Where: Restaurant or café. What was difficult: Background noise and Several people talking. Note: We were seated next to the kitchen. I missed most of the jokes. Background noise: Noisy. Speech clarity: Hard. Listening effort: High.';
 ---
 
 <section class="section note" aria-labelledby="note-title">
@@ -33,12 +33,12 @@ const label =
         </div>
       </div>
       <p>
-        One difficulty, rating or note is enough for an entry. You can edit it, delete it, or filter your journal by date
+        One difficulty, rating, note or thing you tried is enough for an entry. You can edit it, delete it, or filter your journal by date
         whenever you want.
       </p>
     </div>
     <div class="picture">
-      <Device label={label} grouped>
+      <Device label={label}>
         <JournalEntryScreen />
       </Device>
     </div>

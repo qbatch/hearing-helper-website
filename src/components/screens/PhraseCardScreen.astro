@@ -1,51 +1,65 @@
 ---
-/** `PhraseCard.swift`: one phrase in very large text. Captions continue behind it. */
-import Icon from '../icons/Icon.astro';
+/** `PhraseCard.swift`: one phrase as a sign, as large as it fits. Captions continue behind it. */
+import Mark from '../device/Mark.astro';
 import StatusBar from '../device/StatusBar.astro';
+import Icon from '../icons/Icon.astro';
 
 interface Props {
   /** All phrases are in the page. The page decides which one can be seen. */
-  phrases: { id: string; text: string }[];
+  phrases: { id: string; text: string; size: number }[];
 }
 ---
 
-<StatusBar />
-<div class="top">
-  <span class="app-label">
-    <span class="mic"><Icon name="mic" size="1.25em" /></span>
-    Listening
-  </span>
-</div>
-<div class="phrases">
-  {Astro.props.phrases.map(({ id, text }) => <p data-phrase={id}>{text}</p>)}
-</div>
-<div class="app-controls close">
-  <span class="app-button is-primary"><Icon name="close" size="1.2em" />Close</span>
+<div class="sign">
+  <StatusBar />
+  <div class="status">
+    <Mark bubble="#ffffff" strokes="var(--app-sign)" />
+    <strong>Listening</strong>
+  </div>
+  <div class="phrases">
+    {
+      Astro.props.phrases.map(({ id, text, size }) => (
+        <p data-phrase={id} style={`--size:${size}`}>
+          {text}
+        </p>
+      ))
+    }
+  </div>
+  <span class="close"><Icon name="close" size="1.2em" />Close</span>
 </div>
 
 <style>
-  .top {
+  .sign {
     display: flex;
-    justify-content: center;
-    padding: calc(12 * var(--pt));
-    font-weight: 600;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    /* The same in light and dark mode: a sign does not depend on who holds it. */
+    background: var(--app-sign);
+    color: #ffffff;
   }
 
-  .mic {
-    color: var(--app-accent);
+  .status {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: calc(12 * var(--pt));
+    padding-top: calc(12 * var(--pt));
+    font-size: calc(20 * var(--pt));
   }
 
   .phrases {
     display: grid;
     flex: 1;
-    align-content: center;
-    padding: calc(16 * var(--pt));
+    min-height: 0;
+    padding: calc(12 * var(--pt)) calc(16 * var(--pt));
   }
 
   .phrases p {
     grid-area: 1 / 1;
     align-self: center;
-    font-size: calc(56 * var(--pt));
+    font-size: calc(var(--size) * var(--pt));
     font-weight: 700;
     line-height: 1.19;
     text-align: center;
@@ -53,6 +67,17 @@ interface Props {
   }
 
   .close {
-    padding-bottom: calc(34 * var(--pt));
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: calc(8 * var(--pt));
+    min-height: calc(56 * var(--pt));
+    margin: 0 calc(20 * var(--pt)) calc(46 * var(--pt));
+    border-radius: calc(24 * var(--pt));
+    background: #ffffff;
+    color: var(--app-sign);
+    font-size: calc(20 * var(--pt));
+    font-weight: 700;
   }
 </style>

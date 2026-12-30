@@ -19,7 +19,7 @@ const spoken = captions.map((caption) => `“${caption}”`).join(' ');
       <dl>
         <div>
           <dt>Large text</dt>
-          <dd>Captions start large and can go much larger. The rest of the app follows the text size of your device.</dd>
+          <dd>Captions start large and can go much larger. The newest words stand out, and earlier ones are quieter. The rest of the app follows the text size of your device.</dd>
         </div>
         <div>
           <dt>Light and dark</dt>
@@ -36,7 +36,7 @@ const spoken = captions.map((caption) => `“${caption}”`).join(' ');
         <Device
           kind="ipad"
           theme="dark"
-          label={`The Listen screen on an iPad in the dark theme, with extra large white captions on black: ${spoken}`}
+          label={`The Listen screen on an iPad in the dark theme, with extra large light captions on a dark page: ${spoken}`}
         >
           <LiveCaptionsScreen captions={captions} size={46} microphone="iPad Microphone" isWide />
         </Device>
@@ -45,7 +45,7 @@ const spoken = captions.map((caption) => `“${caption}”`).join(' ');
       <div class="iphone dark">
         <Device
           theme="dark"
-          label={`The Listen screen on an iPhone in the dark theme, with white captions on black: ${spoken}`}
+          label={`The Listen screen on an iPhone in the dark theme, with light captions on a dark page: ${spoken}`}
         >
           <LiveCaptionsScreen captions={captions} />
         </Device>
@@ -53,7 +53,7 @@ const spoken = captions.map((caption) => `“${caption}”`).join(' ');
       <div class="iphone">
         <Device
           theme="light"
-          label="The same captions on an iPhone in the light theme, in black on white."
+          label="The same captions on an iPhone in the light theme, with dark text on a white page."
         >
           <LiveCaptionsScreen captions={captions} />
         </Device>

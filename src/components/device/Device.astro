@@ -12,7 +12,8 @@ interface Props {
   label?: string;
   /** The app's own setting. `auto` follows the theme of the page. */
   theme?: 'auto' | 'light' | 'dark';
-  grouped?: boolean;
+  /** Held upside down, so that the microphone at the bottom points away from the reader. */
+  turned?: boolean;
 }
 
 /** All sizes are in points. The frame is the part of the body around the screen. */
@@ -23,7 +24,7 @@ const devices = {
   ipad: { width: 1376, height: 1032, frame: 44, corner: 30 },
 };
 
-const { kind = 'iphone', label, theme = 'auto', grouped = false } = Astro.props;
+const { kind = 'iphone', label, theme = 'auto', turned = false } = Astro.props;
 const { width, height, frame, corner } = devices[kind];
 const accessibility = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
 ---
@@ -33,7 +34,7 @@ const accessibility = label ? { role: 'img' as const, 'aria-label': label } : { 
     class="body"
     style={`--width:${width + 2 * frame};--height:${height + 2 * frame};--frame:${frame};--corner:${corner}`}
   >
-    <div class:list={['app', { 'app-grouped': grouped, 'is-ipad': kind === 'ipad' }]} data-theme={theme}>
+    <div class:list={['app', { 'is-turned': turned, 'is-ipad': kind === 'ipad' }]} data-theme={theme}>
       <slot />
       {kind === 'iphone' && <span class="island" />}
       <span class="home-indicator"></span>
@@ -85,6 +86,16 @@ const accessibility = label ? { role: 'img' as const, 'aria-label': label } : { 
     width: calc(140 * var(--pt));
     height: calc(5 * var(--pt));
     background: var(--app-text);
+  }
+
+  .is-turned .island {
+    top: auto;
+    bottom: calc(14 * var(--pt));
+  }
+
+  .is-turned .home-indicator {
+    top: calc(7 * var(--pt));
+    bottom: auto;
   }
 
   @media (forced-colors: active) {

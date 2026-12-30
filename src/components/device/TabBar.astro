@@ -3,7 +3,7 @@
 import Icon, { type IconName } from '../icons/Icon.astro';
 
 interface Props {
-  current: 'Home' | 'Listen' | 'Journal' | 'Appointments' | 'Settings';
+  current: 'Home' | 'Listen' | 'Appointments' | 'Journal' | 'Settings';
   /** An iPad shows the tabs at the top, as words. */
   isWide?: boolean;
 }
@@ -11,8 +11,8 @@ interface Props {
 const tabs: { name: Props['current']; icon: IconName }[] = [
   { name: 'Home', icon: 'home' },
   { name: 'Listen', icon: 'captions' },
-  { name: 'Journal', icon: 'book' },
   { name: 'Appointments', icon: 'calendar' },
+  { name: 'Journal', icon: 'book' },
   { name: 'Settings', icon: 'settings' },
 ];
 const { current, isWide = false } = Astro.props;

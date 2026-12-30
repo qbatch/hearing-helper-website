@@ -1,32 +1,133 @@
 ---
-/** `ExperienceDetailView.swift`: everything the user entered, in their own words. */
+/** `ExperienceDetailView.swift`: everything the user entered, as a page of a journal. */
 import { journalEntry } from '../../data/samples';
-import Icon from '../icons/Icon.astro';
 import StatusBar from '../device/StatusBar.astro';
 import TabBar from '../device/TabBar.astro';
+import Icon from '../icons/Icon.astro';
+
+const { when, place, difficulties, note, facts } = journalEntry;
+const steps = [1, 2, 3, 4, 5];
 ---
 
 <StatusBar />
 <div class="app-nav">
-  <span class="app-nav-button"><Icon name="back" size="1.5em" /></span>
+  <span class="app-nav-button is-round"><Icon name="back" size="1.5em" /></span>
   <span>Journal Entry</span>
-  <span></span>
+  <span class="app-nav-button">Edit</span>
 </div>
 <div class="app-scroll">
-  <div class="app-section">
+  <div class="page">
+    <div>
+      <p class="when">{when}</p>
+      <p class="place">{place}</p>
+    </div>
+    <div>
+      <strong>What was difficult</strong>
+      <div class="chips">
+        {
+          difficulties.map(({ text, icon }) => (
+            <span>
+              <Icon name={icon} size="calc(20 * var(--pt))" />
+              {text}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+    <div>
+      <strong>Note</strong>
+      <p class="note">{note}</p>
+    </div>
     {
-      journalEntry.map(({ label, value }) => (
-        <div class="app-row">
-          <strong>{label}</strong>
-          <span>{value}</span>
+      facts.map((fact) => (
+        <div>
+          <strong>{fact.label}</strong>
+          {'rating' in fact && (
+            <div class="bar">
+              {steps.map((step) => (
+                <i class:list={{ filled: step <= fact.rating }} />
+              ))}
+            </div>
+          )}
+          <p class="value">{fact.value}</p>
         </div>
       ))
     }
   </div>
-  <div class="app-section">
-    <div class="app-row is-action"><span class="app-label"><Icon name="pencil" size="1.3em" />Edit</span></div>
-    <div class="app-row is-action"><span class="app-label"><Icon name="share" size="1.3em" />Share Entry</span></div>
-    <div class="app-row is-destructive"><span class="app-label"><Icon name="trash" size="1.3em" />Delete</span></div>
-  </div>
 </div>
 <TabBar current="Journal" />
+
+<style>
+  .page {
+    display: grid;
+    gap: calc(30 * var(--pt));
+    padding: calc(18 * var(--pt)) calc(20 * var(--pt)) 0;
+  }
+
+  .when {
+    color: var(--app-journal);
+    font-weight: 600;
+  }
+
+  .place {
+    padding-top: calc(6 * var(--pt));
+    font-size: calc(34 * var(--pt));
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  .chips {
+    display: grid;
+    gap: calc(8 * var(--pt));
+    justify-items: start;
+    padding-top: calc(12 * var(--pt));
+  }
+
+  .chips span {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(9 * var(--pt));
+    min-height: calc(48 * var(--pt));
+    padding-inline: calc(11 * var(--pt)) calc(14 * var(--pt));
+    border-radius: calc(24 * var(--pt));
+    background: var(--app-journal-tint);
+  }
+
+  .chips :global(svg) {
+    color: var(--app-journal);
+  }
+
+  .note {
+    padding-top: calc(8 * var(--pt));
+    font-size: calc(20 * var(--pt));
+    line-height: 1.4;
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: calc(4 * var(--pt));
+    max-width: calc(320 * var(--pt));
+    padding-block: calc(8 * var(--pt)) calc(2 * var(--pt));
+  }
+
+  .bar i {
+    height: calc(12 * var(--pt));
+    border: calc(1.5 * var(--pt)) solid var(--app-journal);
+    border-radius: calc(6 * var(--pt));
+    background: var(--app-journal-tint);
+  }
+
+  .bar .filled {
+    background: var(--app-journal);
+  }
+
+  .value {
+    padding-top: calc(6 * var(--pt));
+    color: var(--app-prompt);
+  }
+</style>

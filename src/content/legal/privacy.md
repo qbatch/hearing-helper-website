@@ -23,6 +23,8 @@ If you have a question about privacy, open a support ticket in the app. We reply
 
 The app uses the microphone for one purpose: live captions. It asks for your permission the first time you start captions. The only other permission the app can ask for is to send you notifications, and only after you have sent us a support ticket. Section 11 explains this.
 
+Captions listen through the microphone of your device, or of a wired headset if one is connected. The app does not use the microphones of AirPods or other Bluetooth headsets.
+
 While captions are on, audio is processed in your device’s memory and turned into text there. Audio is never recorded, never written to a file and never sent to us.
 
 The microphone is off when you tap Pause or Stop. It also turns off when you leave the app or lock your device. You can take back the permission at any time in the Settings app on your device. The rest of the app still works without it.
@@ -95,6 +97,8 @@ It does not delete support tickets that we have already received, and it keeps t
 ## 10. Security
 
 The app uses iOS file protection for your saved conversations, journal entries and appointment drafts. This keeps the files encrypted while your device is locked. It depends on your device having a passcode, so we recommend that you set one.
+
+When you leave the app, it covers its screen. The picture that iOS keeps for the app switcher then shows none of your captions, notes or other content.
 
 No app or device is completely secure. Anyone who can unlock your device can open the app and read what you saved.
 

@@ -3,42 +3,33 @@
  * Labels and their order follow the app: `ExperienceSummary.swift` and `AppointmentReport.swift`.
  */
 
+/** The app shows a phrase as large as it fits. `size` is that size on an iPhone, in points. */
 export const phrases = [
-  { id: 'repeat', text: 'Could you repeat that?' },
-  { id: 'slowly', text: 'Please speak a little more slowly' },
-  { id: 'write', text: 'Could you write that down?' },
+  { id: 'repeat', text: 'Could you repeat that?', size: 114 },
+  { id: 'slowly', text: 'Please speak a little more slowly', size: 92 },
+  { id: 'write', text: 'Could you write that down?', size: 92 },
 ];
 
-export interface Row {
-  label: string;
-  value: string;
-}
-
-export const journalEntry: Row[] = [
-  { label: 'When it happened', value: 'November 14, 2026 at 12:30 PM' },
-  { label: 'Where', value: 'Restaurant or café' },
-  { label: 'What was difficult', value: 'Background noise and Several people talking' },
-  { label: 'Note', value: 'We were seated next to the kitchen. I missed most of the jokes.' },
-  { label: 'Background noise', value: 'Noisy' },
-  { label: 'Speech clarity', value: 'Hard' },
-  { label: 'Listening effort', value: 'High' },
-  { label: 'What you tried', value: 'Moved to a table by the window' },
-];
+export const journalEntry = {
+  when: 'November 14, 2026 at 12:30 PM',
+  place: 'Restaurant or café',
+  difficulties: [
+    { text: 'Background noise', icon: 'waveform' },
+    { text: 'Several people talking', icon: 'people' },
+  ],
+  note: 'We were seated next to the kitchen. I missed most of the jokes.',
+  /** `rating` is a step from 1 to 5. */
+  facts: [
+    { label: 'Background noise', value: 'Noisy' },
+    { label: 'Speech clarity', value: 'Hard', rating: 2 },
+    { label: 'Listening effort', value: 'High', rating: 4 },
+  ],
+} as const;
 
 /** The latest entries on Home, newest first. They are the same ones as in the report below. */
 export const recentEntries = [
-  {
-    place: 'Restaurant or café',
-    when: 'December 5, 2026 at 1:15 PM',
-    highlight: 'Background noise and Several people talking',
-    icon: 'dining',
-  },
-  {
-    place: 'Home or family',
-    when: 'November 22, 2026 at 6:00 PM',
-    highlight: 'Distance from the speaker and Missed words',
-    icon: 'home',
-  },
+  { day: '5', month: 'Dec', place: 'Restaurant or café', highlight: 'Background noise and Several people talking' },
+  { day: '22', month: 'Nov', place: 'Home or family', highlight: 'Distance from the speaker and Missed words' },
 ] as const;
 
 export interface ReportGroup {

@@ -1,5 +1,6 @@
 ---
-/** `LiveCaptionsView.swift`: the status, the phrase button, the captions and the controls. */
+/** `LiveCaptionsView.swift`: the captions, above one panel with the status and the controls. */
+import Mark from '../device/Mark.astro';
 import StatusBar from '../device/StatusBar.astro';
 import TabBar from '../device/TabBar.astro';
 import Icon from '../icons/Icon.astro';
@@ -10,8 +11,12 @@ interface Props {
   /** The base size in points: Standard 28, Large 36, Extra large 46. */
   size?: 28 | 36 | 46;
   microphone?: string;
-  /** Shows the bar that appears after scrolling back. */
+  /** Someone scrolled back, so the captions do not follow the live text. */
   isReviewing?: boolean;
+  /** The words of the last caption can still change. */
+  isWriting?: boolean;
+  /** Turn Screen: the iPhone is upside down, and the text is not. */
+  isTurned?: boolean;
   animate?: boolean;
   isWide?: boolean;
 }
@@ -21,130 +26,106 @@ const {
   size = 28,
   microphone = 'iPhone Microphone',
   isReviewing = false,
+  isWriting = false,
+  isTurned = false,
   animate = false,
   isWide = false,
 } = Astro.props;
 
+/** An iPad stands farther from the eyes than a phone in the hand: `CaptionStyle.swift`. */
+const points = isWide ? size * 1.25 : size;
+/** How many captions have the full strength of new text: `CaptionList.swift`. */
+const newCount = 2;
+
 let step = 0;
-const lines = captions.map((caption) => caption.split('|').map((text) => ({ text, step: step++ })));
+const lines = captions.map((caption, index) => ({
+  phrases: caption.split('|').map((text) => ({ text, step: step++ })),
+  isDraft: isWriting && index === captions.length - 1,
+  isEarlier: !isReviewing && index < captions.length - newCount,
+}));
+const menus = ['Show a Phrase', 'Text Size', ...(isWide ? [] : ['Turn Screen'])];
 ---
 
-<StatusBar />
-{
-  isWide ? (
-    <TabBar current="Listen" isWide />
-  ) : (
-    <div class="app-nav">
-      <span />
-      <span>Listen</span>
-      <span />
-    </div>
-  )
-}
-<div class:list={['head', { wide: isWide }]}>
-  <div class="state">
-    <span class="app-label status">
-      <span class="mic">
-        <Icon name="mic" size="1.25em" />
-      </span>
-      Listening
-    </span>
-    <span class="app-label input">
-      <Icon name="mic" size="1.2em" />
-      {microphone}
-    </span>
-  </div>
-  <span class="app-small-button">
-    <Icon name="phrase" size="1.3em" />
-    Show a Phrase
-  </span>
-</div>
+{isTurned ? <div class="turned-top" /> : <StatusBar />}
+{isWide && <TabBar current="Listen" isWide />}
 
 <div
-  class:list={['captions', { reviewing: isReviewing, animate, wide: isWide }]}
-  style={`--caption:${size};--steps:${step}`}
+  class:list={['captions', { animate, wide: isWide }]}
+  style={`--caption:${points};--steps:${step}`}
 >
   {
-    lines.map((phrases) => (
-      <p>
+    lines.map(({ phrases, isDraft, isEarlier }) => (
+      <p class:list={{ draft: isDraft, earlier: isEarlier }}>
         {phrases.map(({ text, step }) => (
           <span style={`--step:${step}`}>{text}</span>
         ))}
       </p>
     ))
   }
+  {/* It always keeps its place, so that the text does not move when it goes away. */}
+  <i class:list={['stroke', { writing: isWriting }]}></i>
 </div>
 
 {
   isReviewing && (
-    <div class="return">
-      <span class="app-label">
-        <Icon name="review" size="1.3em" />
-        Reviewing earlier text
-      </span>
-      <span class="app-small-button">
-        <Icon name="jump-down" size="1.3em" />
+    <div class="jump">
+      <span>
+        <Icon name="arrow-down" size="1.15em" />
         New Text: Jump to Live
       </span>
     </div>
   )
 }
 
-<div class="bottom">
-  <div class="app-controls">
-    <div class:list={['buttons', { wide: isWide }]}>
-      <span class="app-button"><Icon name="pause" size="1.2em" />Pause</span>
-      <span class="app-button is-primary"><Icon name="stop" size="1.2em" />Stop</span>
+<div class:list={['panel', { wide: isWide }]}>
+  <div class="top">
+    <div class="status">
+      <Mark />
+      <div>
+        <strong>Listening</strong>
+        <span class="detail">
+          {
+            isReviewing ? (
+              'Reviewing earlier text'
+            ) : (
+              <Fragment>
+                <Icon name="mic" size="1.05em" />
+                {microphone}
+              </Fragment>
+            )
+          }
+        </span>
+      </div>
+    </div>
+    <div class="menus">
+      {menus.map((title) => <span>{title}</span>)}
     </div>
   </div>
-  {!isWide && <TabBar current="Listen" />}
+  <div class="buttons">
+    <span class="app-button is-compact"><Icon name="pause" size="1.2em" />Pause</span>
+    <span class="app-button is-compact is-primary"><Icon name="stop" size="1.2em" />Stop</span>
+  </div>
 </div>
+{!isWide && <TabBar current="Listen" />}
+{isTurned && <div class="turned-bottom" />}
 
 <style>
-  .head {
-    display: flex;
-    flex: none;
-    flex-direction: column;
-    gap: calc(8 * var(--pt));
-    padding: calc(8 * var(--pt)) calc(16 * var(--pt));
-  }
-
-  /* With room for it, the phrase button is beside the status. */
-  .head.wide {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-
-  .state {
-    display: grid;
-    gap: calc(4 * var(--pt));
-    align-content: start;
-  }
-
-  .status {
-    font-weight: 600;
-  }
-
-  .mic {
-    color: var(--app-accent);
-  }
-
-  .input {
-    font-size: calc(15 * var(--pt));
-  }
-
   .captions {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: calc(16 * var(--pt));
+    /* The newest words are always in the same place, right above the panel. */
+    justify-content: flex-end;
+    gap: calc(20 * var(--pt));
     min-height: 0;
-    padding: calc(16 * var(--pt));
+    padding: calc(20 * var(--pt)) calc(20 * var(--pt)) calc(16 * var(--pt));
     overflow: hidden;
     font-size: calc(var(--caption) * var(--pt));
-    font-weight: 500;
+    font-weight: 600;
     line-height: calc((var(--caption) * 1.194 + 4) * var(--pt));
     letter-spacing: 0.005em;
+    /* Lines leave softly at the top. */
+    mask-image: linear-gradient(transparent, #000 calc(24 * var(--pt)));
   }
 
   .captions > p {
@@ -155,45 +136,138 @@ const lines = captions.map((caption) => caption.split('|').map((text) => ({ text
     white-space: pre-wrap;
   }
 
-  /* Following the live text, so the newest line is at the bottom. */
-  .reviewing {
-    justify-content: flex-end;
+  .earlier {
+    color: var(--app-caption-earlier);
   }
 
-  .return {
+  .draft {
+    color: var(--app-caption-draft);
+  }
+
+  .stroke {
+    flex: none;
+    width: calc(40 * var(--pt));
+    height: calc(6 * var(--pt));
+    border-radius: calc(3 * var(--pt));
+  }
+
+  .stroke.writing {
+    background: var(--app-accent);
+  }
+
+  .jump {
     display: flex;
     flex: none;
-    flex-direction: column;
+    justify-content: center;
+    padding-bottom: calc(8 * var(--pt));
+  }
+
+  .jump span {
+    display: inline-flex;
+    align-items: center;
     gap: calc(8 * var(--pt));
-    padding: calc(10 * var(--pt)) calc(16 * var(--pt));
-    border-bottom: 1px solid var(--app-line);
-    background: var(--app-bar);
+    min-height: calc(44 * var(--pt));
+    padding-inline: calc(20 * var(--pt));
+    border-radius: calc(22 * var(--pt));
+    background: var(--app-button);
+    color: #ffffff;
     font-weight: 600;
   }
 
-  /* The bar of the buttons goes on behind the tabs. */
-  .bottom {
+  .panel {
+    display: grid;
     flex: none;
-    background: var(--app-bar);
+    gap: calc(12 * var(--pt));
+    margin: 0 calc(12 * var(--pt)) calc(12 * var(--pt));
+    padding: calc(12 * var(--pt));
+    border-radius: calc(36 * var(--pt));
+    background: var(--app-panel);
+    box-shadow:
+      0 0 0 1px var(--app-panel-line),
+      0 calc(6 * var(--pt)) calc(24 * var(--pt)) rgb(0 0 0 / 0.1);
+  }
+
+  .top {
+    display: grid;
+    gap: calc(8 * var(--pt));
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--pt));
+    line-height: 1.2;
+  }
+
+  .status strong {
+    display: block;
+    font-size: calc(20 * var(--pt));
+    font-weight: 700;
+  }
+
+  .detail {
+    display: flex;
+    align-items: center;
+    gap: calc(3 * var(--pt));
+    font-size: calc(15 * var(--pt));
+    white-space: nowrap;
+  }
+
+  .menus {
+    display: flex;
+    gap: calc(8 * var(--pt));
+  }
+
+  .menus span {
+    display: grid;
+    flex: 1 1 auto;
+    place-items: center;
+    min-height: calc(44 * var(--pt));
+    padding-inline: calc(8 * var(--pt));
+    border-radius: calc(22 * var(--pt));
+    background: var(--app-tinted);
+    color: var(--app-action);
+    font-size: calc(15 * var(--pt));
+    font-weight: 650;
+    white-space: nowrap;
   }
 
   .buttons {
     display: flex;
-    flex: 1;
     gap: calc(12 * var(--pt));
   }
 
-  .buttons.wide {
-    max-width: calc(800 * var(--pt));
-    margin-inline: auto;
+  /* In a wide window, the menus are beside the status, and the panel is in the middle. */
+  .panel.wide {
+    width: calc(520 * var(--pt));
+    margin: 0 auto calc(32 * var(--pt));
+  }
+
+  .wide .top {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .wide .menus span {
+    padding-inline: calc(14 * var(--pt));
   }
 
   /* An iPad keeps the lines of text at a comfortable length. */
-  .head.wide,
   .captions.wide {
     width: 100%;
-    max-width: calc(832 * var(--pt));
+    max-width: calc(840 * var(--pt));
     margin-inline: auto;
+  }
+
+  /* The rounded end and the camera are at the bottom now. */
+  .turned-top {
+    flex: none;
+    height: calc(30 * var(--pt));
+  }
+
+  .turned-bottom {
+    flex: none;
+    height: calc(40 * var(--pt));
   }
 
   /*

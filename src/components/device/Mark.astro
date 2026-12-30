@@ -1,0 +1,35 @@
+---
+/**
+ * `ListeningMark.swift`: the app's speech bubble, with the lines of a caption in it. The colors
+ * come from the place where it stands.
+ */
+interface Props {
+  /** In points of the device */
+  side?: number;
+  bubble?: string;
+  strokes?: string;
+}
+
+const { side = 44, bubble = 'var(--app-button)', strokes = '#ffffff' } = Astro.props;
+const lines = [0.78, 1, 0.56].map((length, row) => ({
+  y: 26 + 48 * (0.04 + 0.36 * row),
+  width: 48 * length,
+}));
+---
+
+<svg viewBox="0 0 100 100" style={`--side:${side}`} aria-hidden="true" focusable="false">
+  <g fill={bubble}>
+    <circle cx="49" cy="49" r="49"></circle>
+    <path d="M3 65.8C7.8 79 8.5 89 2 95 0 99 30 98 49 98Z"></path>
+  </g>
+  {lines.map(({ y, width }) => <rect x="26" y={y} width={width} height="9.6" rx="4.8" fill={strokes} />)}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    flex: none;
+    width: calc(var(--side) * var(--pt));
+    height: calc(var(--side) * var(--pt));
+  }
+</style>

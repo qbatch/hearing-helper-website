@@ -1,7 +1,7 @@
 ---
-/** `AppointmentFormView.swift`: a new draft, scrolled down a little. */
-import Icon from '../icons/Icon.astro';
+/** `AppointmentFormView.swift`: a new draft, scrolled down a little. It is a sheet over the page. */
 import StatusBar from '../device/StatusBar.astro';
+import Icon from '../icons/Icon.astro';
 
 const options = ['Ratings', 'Notes', 'Device and program'];
 const dates = [
@@ -10,60 +10,86 @@ const dates = [
 ];
 ---
 
-<StatusBar />
-<div class="app-nav">
-  <span class="app-nav-button">Cancel</span>
-  <span>New Draft</span>
-  <span class="app-nav-button">Save</span>
-</div>
-<div class="app-scroll">
-  <p class="heading">Dates to cover</p>
-  <div class="app-section">
-    {
-      dates.map(({ label, value }) => (
-        <div class="app-row option">
-          <span>{label}</span>
-          <span class="date">{value}</span>
-        </div>
-      ))
-    }
+<div class="behind"><StatusBar /></div>
+<div class="sheet">
+  <div class="app-nav">
+    <span class="app-nav-button">Cancel</span>
+    <span>New Draft</span>
+    <span class="app-nav-button is-strong">Save</span>
   </div>
-  <p class="footer">Entries from both of these days are included.</p>
-
-  <p class="heading">Journal entries</p>
-  <div class="app-section">
-    <div class="app-row">3 entries match these dates.</div>
-    <div class="app-row option">
-      <span class="choose">Choose Entries<small>3 chosen</small></span>
-      <span class="forward"><Icon name="back" size="1.2em" /></span>
+  <div class="app-scroll">
+    <p class="heading">Dates to cover</p>
+    <div class="app-section">
+      {
+        dates.map(({ label, value }) => (
+          <div class="app-row option">
+            <span>{label}</span>
+            <span class="date">{value}</span>
+          </div>
+        ))
+      }
     </div>
-  </div>
+    <p class="footer">Entries from both of these days are included.</p>
 
-  <p class="heading">More detail for each entry</p>
-  <div class="app-section">
-    {
-      options.map((option) => (
-        <div class="app-row option">
-          <span>{option}</span>
-          <span class="switch" />
-        </div>
-      ))
-    }
-  </div>
-  <p class="footer">The date, place, difficulties, noise and what you tried are always included.</p>
+    <p class="heading">Journal entries</p>
+    <div class="app-section">
+      <div class="app-row">3 entries match these dates.</div>
+      <div class="app-row option">
+        <span class="choose">Choose Entries<small>3 chosen</small></span>
+        <span class="forward"><Icon name="forward" size="1.2em" /></span>
+      </div>
+    </div>
 
-  <p class="heading">Questions for the appointment</p>
-  <div class="app-section">
-    <div class="app-row">
-      <strong>Question 1</strong>
-      <span>What could help me follow conversations in restaurants?</span>
+    <p class="heading">More detail for each entry</p>
+    <div class="app-section">
+      {
+        options.map((option) => (
+          <div class="app-row option">
+            <span>{option}</span>
+            <span class="switch" />
+          </div>
+        ))
+      }
+    </div>
+    <p class="footer">The date, place, difficulties, noise and what you tried are always included.</p>
+
+    <p class="heading">Questions for the appointment</p>
+    <div class="app-section">
+      <div class="app-row">
+        <strong>Question 1</strong>
+        <span>What could help me follow conversations in restaurants?</span>
+      </div>
     </div>
   </div>
 </div>
 
 <style>
+  /* The page behind the sheet is dimmed. */
+  .behind {
+    flex: none;
+    height: calc(62 * var(--pt));
+  }
+
+  .behind::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.2);
+  }
+
+  .sheet {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: calc(14 * var(--pt));
+    border-radius: calc(38 * var(--pt)) calc(38 * var(--pt)) 0 0;
+    background: var(--app-bg);
+  }
+
   .heading {
-    padding: calc(12 * var(--pt)) calc(34 * var(--pt)) 0;
+    padding: calc(14 * var(--pt)) calc(36 * var(--pt)) 0;
     font-size: calc(20 * var(--pt));
     font-weight: 700;
   }
@@ -74,8 +100,8 @@ const dates = [
   }
 
   .date {
-    margin-block: calc(-4 * var(--pt));
-    padding: calc(5 * var(--pt)) calc(12 * var(--pt));
+    margin-block: calc(-5 * var(--pt));
+    padding: calc(6 * var(--pt)) calc(12 * var(--pt));
     border-radius: calc(18 * var(--pt));
     background: var(--app-fill);
   }
@@ -89,7 +115,8 @@ const dates = [
   }
 
   .forward {
-    transform: scaleX(-1);
+    display: grid;
+    color: var(--app-chevron);
   }
 
   .switch {
@@ -105,13 +132,14 @@ const dates = [
     content: '';
     position: absolute;
     inset: calc(2 * var(--pt)) auto calc(2 * var(--pt)) calc(2 * var(--pt));
-    width: calc(39 * var(--pt));
+    width: calc(38 * var(--pt));
     border-radius: calc(12 * var(--pt));
     background: #fff;
   }
 
   .footer {
-    padding-inline: calc(34 * var(--pt));
+    padding-inline: calc(36 * var(--pt));
+    color: var(--app-prompt);
     font-size: calc(15 * var(--pt));
   }
 </style>

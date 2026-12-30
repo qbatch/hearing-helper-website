@@ -61,7 +61,7 @@ export const faqGroups: FaqGroup[] = [
         id: 'start-captions',
         question: 'How do I start captions?',
         answer: [
-          'Tap Start Listening on Home, or open the Listen tab. Then tap Start. The app asks if people nearby know. Tap “Yes, Start” when they do.',
+          'Tap Start Listening on Home, or Start in the Listen tab. The app asks if people nearby know. Tap “Yes, Start” when they do.',
           'Tap Pause to take a break, and Stop when you have finished. Captions also stop if you leave the app, lock your device or take a phone call. Tap Resume to go on.',
         ],
       },
@@ -71,6 +71,14 @@ export const faqGroups: FaqGroup[] = [
         answer: [
           'Captions need the microphone to pick up nearby speech. The app asks the first time you start captions. The only other permission it can ask for is to send you notifications, and only after you have contacted support.',
           'If you said no, open the Settings app on your device, choose Apps, then Said Aloud, and turn on Microphone.',
+        ],
+      },
+      {
+        id: 'which-microphone',
+        question: 'Can I use AirPods or another headset as the microphone?',
+        answer: [
+          'You can use a wired headset. Otherwise the app listens through the microphone of your iPhone or iPad.',
+          'It does not use AirPods or other Bluetooth headsets. They are made to pick up your own voice, not the person speaking to you.',
         ],
       },
       {
@@ -101,8 +109,23 @@ export const faqGroups: FaqGroup[] = [
         id: 'better-results',
         question: 'What can I do to get better results?',
         answer: [
-          'Place your device near the person speaking, with nothing covering the microphone. If you can, choose a quieter spot and ask people to speak one at a time.',
+          'Place your device near the person speaking, with nothing covering the microphone. On an iPhone, <a href="/faqs/#turn-screen">Turn Screen</a> helps you point it at them. If you can, choose a quieter spot and ask people to speak one at a time.',
           'Captions can still be wrong, so ask again when something matters. A phrase card such as “Could you write that down?” can help you ask.',
+        ],
+      },
+      {
+        id: 'turn-screen',
+        question: 'What does Turn Screen do?',
+        answer: [
+          'It turns everything on the screen of an iPhone upside down while captions are on. You can then point the bottom of the iPhone, where the microphone is, at the person speaking, and still read the text.',
+          'Tap Turn Screen again to turn it back. It also turns back when you tap Stop. An iPad does not have this button.',
+        ],
+      },
+      {
+        id: 'caption-size',
+        question: 'Can I make captions larger while people are talking?',
+        answer: [
+          'Yes. Tap Text Size below the captions and choose Standard, Large or Extra large. Captions do not stop. It is the same choice as in the Settings tab.',
         ],
       },
       {
