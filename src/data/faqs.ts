@@ -250,6 +250,7 @@ export const faqGroups: FaqGroup[] = [
         answer: [
           'In the app, open the Settings tab, then Contact Support, then Report a problem. Our replies arrive in the app too, under My tickets. This is the only way to contact support: we have no support email address or phone number.',
           'Tell us what you were doing and what happened. The app adds its version, your version of iOS or iPadOS, and whether you use an iPhone or an iPad. You can also add a screenshot and a list of recent app activity.',
+          'If the ticket cannot be sent, for example without an internet connection, the app can keep it on your device for up to 7 days. To send it, open Contact Support again and tap Send now.',
           'We cannot see your conversations or your journal. Please leave those, and any health information, out of the ticket and the screenshot.',
         ],
       },

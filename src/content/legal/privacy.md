@@ -43,7 +43,7 @@ The app stores what you choose to save, and your settings:
 - **Settings:** caption size, caption language, theme, and similar choices.
 - **Rating requests:** how many times you saved a conversation or shared a report, and the date and app version of the last request for a rating. The app uses this only to decide when it may ask again. It is never sent to us.
 - **Recent app activity:** which screens were opened, which kinds of action were done and whether they worked, error codes, and times. It never contains your captions, titles, notes, questions or anything else you typed. It stays on your device unless you add it to a support ticket.
-- **Support:** if you use it, a random support ID, and any ticket that could not be sent yet.
+- **Support:** if you use it, a random support ID, and any ticket that could not be sent yet. The app deletes a ticket that is not sent within 7 days.
 
 What you write may say something about your health. For example, a journal entry may describe your hearing. You decide whether to write it, and it stays on your device unless you share it.
 
