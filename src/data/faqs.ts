@@ -26,7 +26,7 @@ export const faqGroups: FaqGroup[] = [
     faqs: [
       {
         id: 'what-it-does',
-        question: 'What does Hearing Companion do, and who is it for?',
+        question: 'What does Said Aloud do, and who is it for?',
         answer: [
           'It does three things. <strong>Listen</strong> shows nearby speech as text. <strong>Note</strong> gives you a private journal for listening situations that were difficult. <strong>Prepare</strong> turns the journal entries and questions you choose into a report for a hearing care appointment.',
           'It is for adults who have difficulty understanding speech, with or without hearing aids. You can use one part of the app without the others.',
@@ -70,7 +70,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'Why does the app ask to use the microphone?',
         answer: [
           'Captions need the microphone to pick up nearby speech. The app asks the first time you start captions. The only other permission it can ask for is to send you notifications, and only after you have contacted support.',
-          'If you said no, open the Settings app on your device, choose Apps, then Hearing Companion, and turn on Microphone.',
+          'If you said no, open the Settings app on your device, choose Apps, then Said Aloud, and turn on Microphone.',
         ],
       },
       {

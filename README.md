@@ -1,6 +1,6 @@
-# Hearing Companion website
+# Said Aloud website
 
-The marketing and legal website for the Hearing Companion app. It is a static [Astro](https://astro.build) site, published with GitHub Pages. It is at <https://hearinghelper.lixul.com>. It has no cookies, analytics or requests to other servers. The only script runs the light and dark buttons.
+The marketing and legal website for the Said Aloud app. It is a static [Astro](https://astro.build) site, published with GitHub Pages. It is at <https://hearinghelper.lixul.com>. It has no cookies, analytics or requests to other servers. The only script runs the light and dark buttons.
 
 ## Run it
 

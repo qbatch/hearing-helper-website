@@ -38,7 +38,7 @@ const themes = [
     button.addEventListener('click', () => {
       root.dataset.theme = button.dataset.themeChoice;
       try {
-        localStorage.setItem('hearing-companion-theme', root.dataset.theme!);
+        localStorage.setItem('said-aloud-theme', root.dataset.theme!);
       } catch {
         // The browser does not allow storage. The choice still works on this page.
       }

@@ -3,7 +3,7 @@
 # {{company}} and other names in double braces come from src/config/site.ts.
 title: Terms of Use
 subtitle: User Agreement
-description: The terms for using Hearing Companion. What the app is and is not, the limits of captions, your content, responsible use, and the terms that Apple requires.
+description: The terms for using Said Aloud. What the app is and is not, the limits of captions, your content, responsible use, and the terms that Apple requires.
 summary:
   - "You may use the app for free on your own Apple devices."
   - "Captions can be wrong. Check anything important in another way."
@@ -16,7 +16,7 @@ summaryNote: This summary is here to help. The full terms below are the ones tha
 
 ## 1. Accepting these terms
 
-These terms are an agreement between you and {{company}} (“we”, “us”). They cover the Hearing Companion app and this website. By installing or using the app, you accept them. If you do not agree, please do not use the app.
+These terms are an agreement between you and {{company}} (“we”, “us”). They cover the Said Aloud app and this website. By installing or using the app, you accept them. If you do not agree, please do not use the app.
 
 Our [Privacy Policy](/privacy/) explains how information is handled.
 

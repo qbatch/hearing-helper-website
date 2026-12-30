@@ -1,9 +1,9 @@
 /** The details of the site and its owner, including the ones in the legal text. */
 export const site = {
-  name: 'Hearing Companion',
+  name: 'Said Aloud',
   company: 'Qbatch',
   /** When the current privacy policy and terms start to apply. Change it when you change them. */
-  effectiveDate: 'December 29, 2026',
+  effectiveDate: 'December 30, 2026',
 } as const;
 
 /** The full https:// link. While it is null, the site says "Coming soon to the App Store". */

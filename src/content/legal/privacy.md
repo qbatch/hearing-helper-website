@@ -2,7 +2,7 @@
 # Written without a lawyer. Have a qualified lawyer review this text.
 # {{company}} and other names in double braces come from src/config/site.ts.
 title: Privacy Policy
-description: How Hearing Companion handles your information. Audio is never recorded, captions are made on your device, and the app has no account, ads or analytics.
+description: How Said Aloud handles your information. Audio is never recorded, captions are made on your device, and the app has no account, ads or analytics.
 summary:
   - "<strong>Audio is never recorded.</strong> Speech is turned into text on your device."
   - "<strong>What you save stays on your device.</strong> The app does not send your conversations, journal or reports to us."
@@ -15,7 +15,7 @@ summaryNote: This summary is here to help. The full policy below is the one that
 
 ## 1. Who we are
 
-Hearing Companion is an app for iPhone and iPad from {{company}} (“we”, “us”). This policy covers the app and this website.
+Said Aloud is an app for iPhone and iPad from {{company}} (“we”, “us”). This policy covers the app and this website.
 
 If you have a question about privacy, open a support ticket in the app. We reply in the app.
 
@@ -113,7 +113,7 @@ As with any internet connection, our support server also receives your IP addres
 
 We use all of this to answer you, to solve the problem and to improve the app. We do not use it for advertising or tracking. Companies that run the ticket system for us may process it on our behalf.
 
-**Reply notifications.** After you send your first ticket, the app asks if it may notify you. A notification says that we have replied and names the ticket. It does not contain the reply. You can turn notifications off at any time in the Settings app on your device. The next time you open Hearing Companion with an internet connection, it asks our server to remove the push token.
+**Reply notifications.** After you send your first ticket, the app asks if it may notify you. A notification says that we have replied and names the ticket. It does not contain the reply. You can turn notifications off at any time in the Settings app on your device. The next time you open Said Aloud with an internet connection, it asks our server to remove the push token.
 
 **Removing the support ID.** In the app, open Settings, then Privacy and Data, then Reset Support Identity. This removes the ID from your device and stops notifications. After that, the app can no longer show your earlier tickets, and we can no longer reply to you there. We still have the tickets themselves.
 
