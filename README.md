@@ -28,7 +28,7 @@ You need Node.js 22.23.4 or later. Run every command from this folder.
 
 In the legal text and FAQs, `{{company}}` and similar names are filled in from `src/config/site.ts` and `src/data/statements.ts`. A misspelled name stops the build.
 
-While `appStoreUrl` is `null`, the site says "Coming soon to the App Store". Set it to the full `https://` link to turn every label into a download link.
+While `isOnAppStore` is `false`, the site says "Coming soon to the App Store". Set it to `true` on release day to turn every label into a download link.
 
 For a link to another page, use `sitePath('/faqs/')` in a component. In the legal text and FAQs, write `/faqs/`; the build adapts it if the host serves the site from a folder.
 

@@ -6,7 +6,12 @@ export const site = {
   effectiveDate: 'December 30, 2026',
 } as const;
 
-/** The full https:// link. While it is null, the site says "Coming soon to the App Store". */
-export const appStoreUrl: string | null = null;
+/** The "Apple ID" of the app in App Store Connect. The app has the same one in `AppStorePage.swift`. */
+const appStoreId = '6854122144';
+
+/** Set it to true on release day. Until then the link leads nowhere, and the site says "Coming soon to the App Store". */
+const isOnAppStore: boolean = false;
+
+export const appStoreUrl = isOnAppStore ? `https://apps.apple.com/app/id${appStoreId}` : null;
 
 export const copyrightYear = 2026;
