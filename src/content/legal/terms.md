@@ -58,7 +58,7 @@ Captions are made automatically. Noise, distance, accents, and several people ta
 
 You are responsible for checking important information in another way. This includes medicines, appointments, amounts of money, legal matters and anything about safety. Ask the person to repeat it or to write it down.
 
-Captions also need a device that supports Apple’s speech model, and the model must be on your device. They are not available on every device.
+Captions need a download for the language you choose. They are made in that language and are not a translation. How well they work can differ from one language to another. On a slower device, captions may stop if they cannot keep up with the speech.
 
 ## 8. Using the app responsibly
 
@@ -94,6 +94,8 @@ You agree not to:
 
 We, or those who license to us, own the app, its design and its text, and this website. You receive only the license in these terms. If you send us ideas or feedback, we may use them without paying you, and you keep any rights you have in them.
 
+The app also contains open-source software, and uses speech models, made by others. Their own licenses apply to them. The app lists them under Settings, then About, then Acknowledgements.
+
 ## 12. Price
 
 The app is currently free. If we ever offer something that costs money, you will see the price first, and you will pay only if you agree to it. Your mobile or internet provider may charge you for downloads.
@@ -112,7 +114,7 @@ Your license ends if you seriously break these terms. You must then stop using t
 
 ## 15. Third-party services
 
-The app uses technology from Apple, such as the speech model, the App Store, backups and the share sheet. If you share something, you may also use an email, messaging or storage service from another company. Those services have their own terms, and we are not responsible for them.
+The app uses technology from Apple, such as the App Store, backups and the share sheet. The files for caption languages are downloaded from Hugging Face. If you share something, you may also use an email, messaging or storage service from another company. Those services have their own terms, and we are not responsible for them.
 
 You must follow the terms of others that apply when you use the app, such as the terms of your mobile or internet provider.
 

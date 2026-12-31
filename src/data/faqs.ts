@@ -48,7 +48,16 @@ export const faqGroups: FaqGroup[] = [
         onLanding: true,
         answer: [
           'It works on iPhone and iPad with iOS 26 or iPadOS 26 or later. There is no Android app and no Apple Watch app.',
-          'Live captions also need a device that supports Apple’s speech model. If yours does not, the app tells you, and you can still use the journal and appointment reports.',
+          'Live captions also need a download for the language you choose, of about 30 to 40 MB. The journal and appointment reports work without it.',
+        ],
+      },
+      {
+        id: 'app-languages',
+        question: 'Which languages is the app itself in?',
+        answer: [
+          'There are 19: Arabic, Chinese (simplified and traditional), Dutch, English (UK and US), Filipino, French, German, Haitian Creole, Hindi, Italian, Japanese, Korean, Portuguese (Portugal), Russian, Spanish (Spain and Mexico) and Vietnamese.',
+          'The app follows the language of your device. To choose another one, open the Settings tab, then App language. Buttons, phrase cards and reports change with it. What you wrote yourself stays as it is.',
+          'The language of captions is a separate choice. See <a href="/faqs/#caption-languages">Which languages can captions show?</a>',
         ],
       },
     ],
@@ -62,6 +71,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'How do I start captions?',
         answer: [
           'Tap Start Listening on Home, or Start in the Listen tab. The app asks if people nearby know. Tap “Yes, Start” when they do.',
+          'The first time, the Listen tab offers a download for your caption language. Tap Download, and start when it has finished.',
           'Tap Pause to take a break, and Stop when you have finished. Captions also stop if you leave the app, lock your device or take a phone call. Tap Resume to go on.',
         ],
       },
@@ -86,15 +96,18 @@ export const faqGroups: FaqGroup[] = [
         question: 'Do captions work without an internet connection?',
         onLanding: true,
         answer: [
-          'Yes, once Apple’s speech model for your caption language is on your device. It may already be there.',
-          'If it is missing, the app asks before it downloads the model. For the download you need an internet connection and enough free storage. After that, captions work offline.',
+          'Yes, after you have downloaded your caption language once. For the download you need an internet connection and enough free storage.',
+          'The app shows the size first, about 30 to 40 MB, and downloads nothing until you tap Download. The file comes from Hugging Face, a company that hosts speech models. It can see your internet address and which languages you download, but never what is said.',
+          'To free up space, open the Settings tab, then Downloaded languages, and delete the ones you no longer need. Your saved conversations are kept.',
         ],
       },
       {
         id: 'caption-languages',
         question: 'Which languages can captions show?',
         answer: [
-          'English (United States) and English (United Kingdom). You can change the caption language in the Listen tab or in the Settings tab. The app does not translate.',
+          'There are 95 languages and variants to choose from: Afrikaans, Albanian, Amharic, Arabic (standard and 11 dialects), Armenian, Assamese, Azerbaijani, Bashkir, Belarusian, Bengali, Bosnian, Bulgarian, Burmese, Cantonese, Chinese (simplified and traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Georgian, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Khmer, Korean, Kurdish (Kurmanji and Sorani), Kyrgyz, Lao, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Mongolian, Norwegian (Bokmål and Nynorsk), Odia, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Sinhala, Slovak, Slovenian, Spanish, Swedish, Tajik, Tamil, Tatar, Telugu, Thai, Turkish, Turkmen, Ukrainian, Urdu, Uzbek and Vietnamese.',
+          'To choose one, tap Caption language in the Listen tab or in the Settings tab. Then choose the language that will be spoken. Languages that are listed together share one download, so you can change between them without another one.',
+          'The app does not translate. Captions are in the language you choose, so choose the one that people are speaking.',
         ],
       },
       {
@@ -225,7 +238,7 @@ export const faqGroups: FaqGroup[] = [
         id: 'delete-everything',
         question: 'How do I delete everything?',
         answer: [
-          'Open the Settings tab, then Privacy and Data, then Delete All Data. This removes your conversations, journal entries, appointment drafts and settings from the app. You cannot undo it.',
+          'Open the Settings tab, then Privacy and Data, then Delete All Data. This removes your conversations, journal entries, appointment drafts, settings and downloaded languages from the app. You cannot undo it.',
           'You can also delete the app from your device. Neither one affects backups, copies you already shared or exported, or support tickets you already sent us. Our <a href="/privacy/#11-support-tickets">privacy policy</a> explains how to have tickets deleted.',
         ],
       },
@@ -249,7 +262,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'How do I contact support?',
         answer: [
           'In the app, open the Settings tab, then Contact Support, then Report a problem. Our replies arrive in the app too, under My tickets. This is the only way to contact support: we have no support email address or phone number.',
-          'Tell us what you were doing and what happened. The app adds its version, your version of iOS or iPadOS, and whether you use an iPhone or an iPad. You can also add a screenshot and a list of recent app activity.',
+          'Tell us what you were doing and what happened. The app adds its version, your version of iOS or iPadOS, whether you use an iPhone or an iPad, and the language of the app. You can also add a screenshot and a list of recent app activity.',
           'If the ticket cannot be sent, for example without an internet connection, the app can keep it on your device for up to 7 days. To send it, open Contact Support again and tap Send now.',
           'We cannot see your conversations or your journal. Please leave those, and any health information, out of the ticket and the screenshot.',
         ],

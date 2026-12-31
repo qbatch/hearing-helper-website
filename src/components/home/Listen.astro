@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../lib/paths';
 import Device from '../device/Device.astro';
 import Icon from '../icons/Icon.astro';
 import LiveCaptionsScreen from '../screens/LiveCaptionsScreen.astro';
@@ -33,7 +34,7 @@ const sizes = [
         <h2 id="listen-title">Listen: read along as&nbsp;people&nbsp;talk</h2>
         <p>
           Tap Start Listening, and speech around you appears as text. Your device does the work itself, so captions also work without
-          an internet connection once Apple’s speech model is on it.
+          an internet connection once you have downloaded your language.
         </p>
       </div>
       <figure>
@@ -114,6 +115,21 @@ const sizes = [
     </div>
 
     <PhraseCards />
+
+    <div class="keep">
+      <h3>Captions in 95 languages and variants</h3>
+      <div class="words">
+        <p>
+          Choose the language that will be spoken, from Afrikaans to Vietnamese. You see the size of the download first, and
+          nothing is downloaded until you tap Download. Related languages often share one.
+        </p>
+        <p>
+          The app does not translate: captions are in the language you choose. The app itself is in 19 languages, and that is a
+          separate choice.
+        </p>
+        <a class="action-link" href={sitePath('/faqs/#caption-languages')}>See all caption languages <Icon name="arrow-right" size="1.25em" /></a>
+      </div>
+    </div>
 
     <div class="keep">
       <h3>Keep the text, or let it go</h3>

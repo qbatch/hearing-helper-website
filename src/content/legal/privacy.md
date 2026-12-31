@@ -7,6 +7,7 @@ summary:
   - "<strong>Audio is never recorded.</strong> Speech is turned into text on your device."
   - "<strong>What you save stays on your device.</strong> The app does not send your conversations, journal or reports to us."
   - "<strong>There is no account,</strong> and the app has no ads, analytics or tracking. We do not sell personal data."
+  - "<strong>Caption languages come from Hugging Face.</strong> When you download one, that company sees your IP address and which download you chose. It never receives audio or captions."
   - "<strong>You decide what to share.</strong> When you share or export something, the copy is outside the app and outside our control."
   - "<strong>You can delete everything</strong> in the app at any time."
   - "<strong>We receive something from the app only if you use support.</strong> Then we get your ticket, basic facts about the app and your device, and a random ID that brings our replies back to you. If you never use support, the app sends us nothing. GitHub, which hosts this website, logs visitors’ IP addresses."
@@ -25,7 +26,7 @@ The app uses the microphone for one purpose: live captions. It asks for your per
 
 Captions listen through the microphone of your device, or of a wired headset if one is connected. The app does not use the microphones of AirPods or other Bluetooth headsets.
 
-While captions are on, audio is processed in your device’s memory and turned into text there. Audio is never recorded, never written to a file and never sent to us.
+While captions are on, audio is processed in your device’s memory and turned into text there. Audio is never recorded, never written to a file and never sent to us or anyone else.
 
 The microphone is off when you tap Pause or Stop. It also turns off when you leave the app or lock your device. You can take back the permission at any time in the Settings app on your device. The rest of the app still works without it.
 
@@ -40,7 +41,8 @@ The app stores what you choose to save, and your settings:
 - **Saved conversations:** the text, a title, the caption language, and when the conversation started and ended.
 - **Journal entries:** when and where something happened, what was difficult, the noise level and, if you add them, ratings, notes, what you tried, and device and program names.
 - **Appointment drafts:** the report name, dates, chosen entries, your choices about what to include, and your questions.
-- **Settings:** caption size, caption language, theme, and similar choices.
+- **Settings:** caption size, caption language, app language, theme, and similar choices.
+- **Downloaded languages:** the files that captions need for the languages you downloaded. They contain nothing about you.
 - **Rating requests:** how many times you saved a conversation or shared a report, and the date and app version of the last request for a rating. The app uses this only to decide when it may ask again. It is never sent to us.
 - **Recent app activity:** which screens were opened, which kinds of action were done and whether they worked, error codes, and times. It never contains your captions, titles, notes, questions or anything else you typed. It stays on your device unless you add it to a support ticket.
 - **Support:** if you use it, a random support ID, and any ticket that could not be sent yet. The app deletes a ticket that is not sent within 7 days.
@@ -53,14 +55,21 @@ The app does not send us any of the content described above. We cannot see it, a
 
 The app has no account, no sign-in, no analytics, no advertising, no tracking and no sync between devices. It contains no advertising or analytics software from other companies. We do not sell personal data, and we do not share it for advertising.
 
-## 6. What Apple handles
+## 6. What Apple and Hugging Face handle
 
-Some things around the app are run by Apple, under Apple’s own terms and [privacy policy](https://www.apple.com/legal/privacy/):
+Captions need a download for the language you choose. It comes from Hugging Face, a company that hosts speech models:
 
-- **The speech model.** Captions need a speech model from Apple. If it is not on your device, the app asks before downloading it. The download comes from Apple.
+- **When it happens.** Only after you tap Download. The app shows the size first. If you never download a language, the app does not contact Hugging Face.
+- **What Hugging Face receives.** Hugging Face and the network that delivers its files see your IP address and which file you download, and so which group of languages you chose. As with other downloads, the request also names the app, its version and your version of iOS or iPadOS. It contains no account, no ID and no cookies.
+- **What it never receives.** Audio, captions and anything you saved or typed. After the download, speech is turned into text on your device.
+
+We do not receive any information about these downloads. The [Hugging Face Privacy Policy](https://huggingface.co/privacy) explains how that company handles information.
+
+Some other things around the app are run by Apple, under Apple’s own terms and [privacy policy](https://www.apple.com/legal/privacy/):
+
 - **The App Store.** Apple handles your download and updates of the app. Apple may give us totals, such as the number of downloads. These do not tell us who you are.
 - **Ratings and reviews.** The app may ask you to rate it. Apple shows this request, and the app does not learn whether you answered or what you chose. If you write a review, it is public on the App Store, under the name you use there.
-- **Device backups.** If you back up your device, the backup may include what you saved in the app. Your backup settings decide where it is kept.
+- **Device backups.** If you back up your device, the backup may include what you saved in the app. It does not include downloaded languages. Your backup settings decide where it is kept.
 - **Reply notifications.** If you allow them, Apple’s push notification service delivers them to your device.
 - **Diagnostics.** If you have chosen in your device settings to share diagnostics with app developers, Apple may send us crash reports and similar technical data.
 
@@ -85,12 +94,13 @@ Please tell people before you start captions, and think about whether they would
 What you save stays on your device until you delete it. You can:
 
 - delete a single conversation, journal entry or appointment draft
+- delete a downloaded language, under Settings, then Downloaded languages
 - use Delete All Data in the app, under Settings, then Privacy and Data
 - delete the app, which deletes what you saved from that device.
 
 Deletion in the app cannot be undone. It does not affect device backups, or copies you have already shared or exported. Deleting removes information from the app, but it is not a special secure erase: technical traces may remain in the app’s storage on your device for some time.
 
-Delete All Data also deletes the recent app activity, the record of rating requests, and tickets that were not sent yet. It asks our support server to remove the push token described in section 11, which needs an internet connection. If you still allow notifications when you use the app again, it sends the token again, so that we can tell you about replies to your earlier tickets.
+Delete All Data also deletes the downloaded languages, the recent app activity, the record of rating requests, and tickets that were not sent yet. It asks our support server to remove the push token described in section 11, which needs an internet connection. If you still allow notifications when you use the app again, it sends the token again, so that we can tell you about replies to your earlier tickets.
 
 It does not delete support tickets that we have already received, and it keeps the random support ID, so that you can still read our replies. The ID can also stay on your device after you delete the app. Section 11 explains how to remove both.
 
@@ -153,7 +163,7 @@ Depending on where you live, you may have rights over personal information that 
 
 What you save in the app stays on your device, wherever you are, unless you share it or back it up.
 
-If you send us a support ticket, or visit this website, information may be processed in a country other than yours, including where we, the companies that work for us or GitHub operate. Where the law asks for safeguards for this, we use them.
+If you send us a support ticket, download a caption language, or visit this website, information may be processed in a country other than yours, including where we, the companies that work for us, Hugging Face or GitHub operate. Where the law asks for safeguards for this, we use them.
 
 ## 16. Changes to this policy
 
