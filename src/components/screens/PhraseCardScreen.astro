@@ -1,6 +1,6 @@
 ---
 /** `PhraseCard.swift`: one phrase as a sign, as large as it fits. Captions continue behind it. */
-import Mark from '../device/Mark.astro';
+import Logo from '../device/Logo.astro';
 import StatusBar from '../device/StatusBar.astro';
 import Icon from '../icons/Icon.astro';
 
@@ -13,7 +13,7 @@ interface Props {
 <div class="sign">
   <StatusBar />
   <div class="status">
-    <Mark bubble="#ffffff" strokes="var(--app-sign)" />
+    <Logo side={44} color="#ffffff" />
     <strong>Listening</strong>
   </div>
   <div class="phrases">

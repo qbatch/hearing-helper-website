@@ -39,7 +39,7 @@ When you change the privacy policy or the terms, change `effectiveDate` too.
 The icon is the same as in the app. Its source is `design/logo/app-icon-light.svg` in `hearing-helper-app`. If it changes there, change it here too:
 
 - `src/components/AppIcon.astro`: beside the name in the header
-- `src/components/device/Logo.astro`: the logo in one color, in the picture of the app's Home screen
+- `src/components/device/Logo.astro`: the logo in one color, in the pictures of the app
 - `public/favicon.svg` and `public/favicon.png` (48 by 48): the browser tab, with the symbol a little larger
 - `public/apple-touch-icon.png` (180 by 180): a bookmark on the Home Screen, without rounded corners, because iOS adds them
 - `src/assets/share.png` (1200 by 630): the picture shown when someone shares a link, with the symbol before the name

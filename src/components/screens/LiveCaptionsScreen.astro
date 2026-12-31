@@ -1,6 +1,6 @@
 ---
 /** `LiveCaptionsView.swift`: the captions, above one panel with the status and the controls. */
-import Mark from '../device/Mark.astro';
+import Logo from '../device/Logo.astro';
 import StatusBar from '../device/StatusBar.astro';
 import TabBar from '../device/TabBar.astro';
 import Icon from '../icons/Icon.astro';
@@ -80,7 +80,7 @@ const menus = ['Show a Phrase', 'Text Size', ...(isWide ? [] : ['Turn Screen'])]
 <div class:list={['panel', { wide: isWide }]}>
   <div class="top">
     <div class="status">
-      <Mark />
+      <Logo side={44} color="var(--app-accent)" />
       <div>
         <strong>Listening</strong>
         <span class="detail">
