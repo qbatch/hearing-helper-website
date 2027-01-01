@@ -3,7 +3,7 @@ export const site = {
   name: 'Said Aloud',
   company: 'Qbatch',
   /** When the current privacy policy and terms start to apply. Change it when you change them. */
-  effectiveDate: 'December 31, 2026',
+  effectiveDate: 'January 1, 2027',
 } as const;
 
 /** The "Apple ID" of the app in App Store Connect. The app has the same one in `AppStorePage.swift`. */

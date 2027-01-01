@@ -8,6 +8,8 @@ export const phrases = [
   { id: 'repeat', text: 'Could you repeat that?', size: 114 },
   { id: 'slowly', text: 'Please speak a little more slowly', size: 92 },
   { id: 'write', text: 'Could you write that down?', size: 92 },
+  /** The app's example of a phrase that the user wrote: `OwnPhrasesView.swift`. */
+  { id: 'own', text: 'Please face me when you speak', size: 92 },
 ];
 
 export const journalEntry = {

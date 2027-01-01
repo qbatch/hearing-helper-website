@@ -8,7 +8,7 @@ summary:
   - "You may use the app for free on your own Apple devices."
   - "Captions can be wrong. Check anything important in another way."
   - "The app is not a medical device and not an emergency service. It does not give medical advice."
-  - "Tell people nearby before you use captions, and follow your local laws."
+  - "Tell people nearby before you use captions, save a voice only if that person agrees, and follow your local laws."
   - "What you write and save is yours. You look after your own backups and shared copies."
   - "These terms are between you and us, not Apple. They do not take away rights that the law gives you."
 summaryNote: This summary is here to help. The full terms below are the ones that apply.
@@ -54,7 +54,9 @@ Do not use the app to call for help, to receive warnings or alarms, or to unders
 
 > {{captionLimits}}
 
-Captions are made automatically. Noise, distance, accents, and several people talking at once can lead to mistakes. Captions can stop, for example because of a phone call. They do not show who is speaking.
+Captions are made automatically. Noise, distance, accents, and several people talking at once can lead to mistakes. Captions can stop, for example because of a phone call.
+
+Captions show who is speaking only for voices that you saved. The names can be missing or wrong. Do not rely on a name as proof of who said something.
 
 You are responsible for checking important information in another way. This includes medicines, appointments, amounts of money, legal matters and anything about safety. Ask the person to repeat it or to write it down.
 
@@ -66,7 +68,8 @@ Captions can show what people near you say. When you use them, you agree to:
 
 - tell people nearby before you start
 - respect their privacy, above all before you save or share what they said
-- follow the laws where you are about listening to, capturing and sharing conversations. Some places require everyone to agree first.
+- save someone’s voice only after you have told them and they have agreed, and delete it if they ask you to
+- follow the laws where you are about listening to, capturing and sharing conversations. Some places require everyone to agree first. Some also have extra rules for data that describes a person’s voice.
 
 ## 9. Your content
 

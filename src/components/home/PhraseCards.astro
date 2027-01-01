@@ -15,6 +15,10 @@ import PhraseCardScreen from '../screens/PhraseCardScreen.astro';
       Show a request in very large text to the person speaking. The app never says it aloud, and captions go on behind the
       card.
     </p>
+    <p>
+      You can also type a reply and show it the same way, without speaking. Save what you need often, or prepare your own
+      phrases in Settings.
+    </p>
     <fieldset>
       <legend>Try it: choose a phrase</legend>
       {
@@ -113,9 +117,10 @@ import PhraseCardScreen from '../screens/PhraseCardScreen.astro';
     visibility: hidden;
   }
 
-  .cards:not(:has([value='slowly']:checked, [value='write']:checked)) .picture :global([data-phrase='repeat']),
+  .cards:not(:has([value='slowly']:checked, [value='write']:checked, [value='own']:checked)) .picture :global([data-phrase='repeat']),
   .cards:has([value='slowly']:checked) .picture :global([data-phrase='slowly']),
-  .cards:has([value='write']:checked) .picture :global([data-phrase='write']) {
+  .cards:has([value='write']:checked) .picture :global([data-phrase='write']),
+  .cards:has([value='own']:checked) .picture :global([data-phrase='own']) {
     visibility: visible;
   }
 

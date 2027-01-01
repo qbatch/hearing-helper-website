@@ -20,6 +20,12 @@ const earlier = [
 
 const across = ['Did you find the garden easily?', 'We walked past the old library.', 'It took us ten minutes.'];
 
+const table = [
+  { speaker: 'Sara', text: 'I saved you the chair by the window.' },
+  { speaker: 'Unknown speaker', text: 'Would you like to see the menu?' },
+  { speaker: 'Daniel', text: 'Just coffee for me, please.' },
+];
+
 const sizes = [
   { name: 'Standard', points: 28 },
   { name: 'Large', points: 36 },
@@ -94,6 +100,28 @@ const sizes = [
       </figure>
     </div>
 
+    <div class="row">
+      <div class="words">
+        <h3>See who is speaking</h3>
+        <p>
+          Save the voices of people you talk to often, after asking them. Captions then show their names after a few seconds of
+          speech, and “Unknown speaker” for everyone else.
+        </p>
+        <p>
+          Names can be missing or wrong, especially with noise or short answers. Voices are recognized on your device and stay
+          there, and the sound is not kept.
+        </p>
+        <a class="action-link" href={sitePath('/faqs/#who-is-speaking')}>How names in captions work <Icon name="arrow-right" size="1.25em" /></a>
+      </div>
+      <div class="picture">
+        <Device
+          label={`Captions on an iPhone, each with the name of the speaker above it. ${table.map(({ speaker, text }) => `${speaker}: “${text}”`).join(' ')}`}
+        >
+          <LiveCaptionsScreen captions={table.map(({ text }) => text)} speakers={table.map(({ speaker }) => speaker)} />
+        </Device>
+      </div>
+    </div>
+
     <div class="sizes">
       <div class="words">
         <h3>Three caption sizes</h3>
@@ -129,6 +157,14 @@ const sizes = [
         </p>
         <a class="action-link" href={sitePath('/faqs/#caption-languages')}>See all caption languages <Icon name="arrow-right" size="1.25em" /></a>
       </div>
+    </div>
+
+    <div class="keep">
+      <h3>Names and words that matter to you</h3>
+      <p>
+        Add names, medicines and other words that captions get wrong. Captions then recognize them more often, but not always.
+        There is room for 32 words.
+      </p>
     </div>
 
     <div class="keep">

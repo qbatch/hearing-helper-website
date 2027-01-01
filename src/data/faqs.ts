@@ -79,7 +79,7 @@ export const faqGroups: FaqGroup[] = [
         id: 'microphone-permission',
         question: 'Why does the app ask to use the microphone?',
         answer: [
-          'Captions need the microphone to pick up nearby speech. The app asks the first time you start captions. The only other permission it can ask for is to send you notifications, and only after you have contacted support.',
+          'Captions need the microphone to pick up nearby speech. The app also uses it when you <a href="/faqs/#who-is-speaking">save someone’s voice</a>. It asks the first time you do either one. The only other permission it can ask for is to send you notifications, and only after you have contacted support.',
           'If you said no, open the Settings app on your device, choose Apps, then Said Aloud, and turn on Microphone.',
         ],
       },
@@ -115,7 +115,16 @@ export const faqGroups: FaqGroup[] = [
         question: 'Why are captions sometimes wrong?',
         answer: [
           'Captions are made automatically. Noise, distance, and several people talking at once can make them harder to follow. The text may also change while someone is still speaking.',
+          'If captions often get the same name or word wrong, <a href="/faqs/#names-and-words">add it to your list</a>.',
           '{{captionLimits}}',
+        ],
+      },
+      {
+        id: 'names-and-words',
+        question: 'Captions keep getting a name wrong. Can I add it?',
+        answer: [
+          'Yes. Open the Settings tab, then Names and words, and add names of people or places, medicines, or other words. Captions then recognize them more often, but not always.',
+          'There is room for 32 words, and each part of a full name counts as one. Words need at least 3 letters and no symbols, and some writing systems are only partly supported. The app tells you when it cannot use a word.',
         ],
       },
       {
@@ -123,7 +132,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'What can I do to get better results?',
         answer: [
           'Place your device near the person speaking, with nothing covering the microphone. On an iPhone, <a href="/faqs/#turn-screen">Turn Screen</a> helps you point it at them. If you can, choose a quieter spot and ask people to speak one at a time.',
-          'Captions can still be wrong, so ask again when something matters. A phrase card such as “Could you write that down?” can help you ask.',
+          'Captions can still be wrong, so ask again when something matters. A phrase card such as “Could you write that down?” can help you ask, and <a href="/faqs/#type-a-reply">you can write your own</a>.',
         ],
       },
       {
@@ -142,15 +151,30 @@ export const faqGroups: FaqGroup[] = [
         ],
       },
       {
+        id: 'type-a-reply',
+        question: 'Can I answer without speaking?',
+        answer: [
+          'Yes. While captions are on, tap Show a Phrase, then Type a Reply. Tap Show in Large Text, and your words fill the screen for the other person to read. The app never says them aloud, and captions go on behind them.',
+          'A reply can have up to 200 characters. It is not kept unless you tap Save to Your Phrases.',
+          'To prepare phrases before a conversation, open the Settings tab, then Your phrases. There is room for 20. You find them under Show a Phrase.',
+        ],
+      },
+      {
         id: 'who-is-speaking',
         question: 'Do captions show who is speaking?',
-        answer: ['No. The app shows the words, but it does not recognize voices or label the people who speak.'],
+        answer: [
+          'Only for people whose voice you saved. Captions then show their name after a few seconds of speech, and “Unknown speaker” for everyone else. If you save no voices, captions show only the words.',
+          'To save a voice, ask the person first. Then open the Settings tab, then Voices, enter a name, and let the person talk. It takes about 15 seconds of speech. There is room for 25 voices.',
+          'Names can be missing or wrong, especially with noise or short answers, or when people talk at the same time. “Unknown speaker” can also be someone you saved, if the voice was not clear enough to be sure.',
+          'Voices are recognized on your device. See <a href="/faqs/#saved-voices">What does the app keep when I save a voice?</a>',
+        ],
       },
       {
         id: 'telling-people-nearby',
         question: 'Should I tell people nearby that I am using captions?',
         answer: [
           'Yes. Captions can show what anyone near you says, so tell people before you start. You could say: “I am using captions to help me follow. Is that all right?”',
+          'Before you save someone’s voice, ask that person too. Save it only if they agree.',
           'The rules about capturing conversations differ from place to place. Please follow the law where you are.',
         ],
       },
@@ -172,7 +196,7 @@ export const faqGroups: FaqGroup[] = [
         id: 'edit-and-delete',
         question: 'Can I change or delete what I saved?',
         answer: [
-          'You can edit or delete a journal entry at any time. You can rename or delete a saved conversation, but you cannot change its words.',
+          'You can edit or delete a journal entry at any time. You can rename or delete a saved conversation, but you cannot change its words or the names of speakers.',
           'To find saved conversations, tap Saved Conversations on Home or in the Listen tab. There is no search inside them.',
         ],
       },
@@ -223,14 +247,23 @@ export const faqGroups: FaqGroup[] = [
         onLanding: true,
         answer: [
           'Audio is never recorded. Speech is turned into text on your device.',
-          'What you save stays on your device. The app does not send it to us, and it does not sync with your other devices. If you back up your device, the backup may include what you saved. Our <a href="/privacy/">privacy policy</a> has the details.',
+          'What you save stays on your device. The app does not send it to us, and it does not sync with your other devices. If you back up your device, the backup may include what you saved, but not saved voices. Our <a href="/privacy/">privacy policy</a> has the details.',
+        ],
+      },
+      {
+        id: 'saved-voices',
+        question: 'What does the app keep when I save a voice?',
+        answer: [
+          'The name you enter, and numbers that describe the voice. The app uses them to recognize the person in captions. It does not keep the sound.',
+          'They stay on your device. They are never sent to us or anyone else, they are not part of a backup, and they cannot be read while your device is locked.',
+          'To delete a voice, open the Settings tab, then Voices. Conversations that you already saved keep the name.',
         ],
       },
       {
         id: 'new-device-and-export',
         question: 'How do I export my data or move to a new device?',
         answer: [
-          'Open the Settings tab, then Privacy and Data, then Export All Data. This makes one file with everything you saved. The file is not encrypted, so keep it somewhere safe.',
+          'Open the Settings tab, then Privacy and Data, then Export All Data. This makes one file with everything you saved. For saved voices, it has only the names. The file is not encrypted, so keep it somewhere safe.',
           'You can keep the file as a copy, but this version of the app cannot import it on a new device.',
         ],
       },
@@ -238,7 +271,7 @@ export const faqGroups: FaqGroup[] = [
         id: 'delete-everything',
         question: 'How do I delete everything?',
         answer: [
-          'Open the Settings tab, then Privacy and Data, then Delete All Data. This removes your conversations, journal entries, appointment drafts, settings and downloaded languages from the app. You cannot undo it.',
+          'Open the Settings tab, then Privacy and Data, then Delete All Data. This removes your conversations, journal entries, appointment drafts, names and words, phrases, saved voices, settings and downloaded languages from the app. You cannot undo it.',
           'You can also delete the app from your device. Neither one affects backups, copies you already shared or exported, or support tickets you already sent us. Our <a href="/privacy/#11-support-tickets">privacy policy</a> explains how to have tickets deleted.',
         ],
       },
